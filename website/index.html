@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Goussier: a serif font family for books</title>
+    <meta name="description" content="Goussier is Libertinus Serif with corrected kerning and accents. It has six styles, and it is free and open source.">
+    <meta property="og:title" content="Goussier">
+    <meta property="og:description" content="A serif font family for books.">
+    <meta property="og:image" content="https://getpresswork.github.io/goussier/preview.png">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#191a1c" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/Regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav aria-label="Site">
+        <a href="#styles">Styles</a>
+        <a href="#changes">Changes</a>
+        <a href="#characters">Characters</a>
+        <a href="#use">Use</a>
+        <a class="end" href="https://github.com/getpresswork/goussier">GitHub</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Goussier</h1>
+    <div class="intro">
+        <p>A serif font family for books. It is Libertinus Serif with corrected kerning and accents.</p>
+        <p class="get"><a class="button" href="{zip}" download>Download</a> <span>Version {version}, {size}. Free and open source.</span></p>
+    </div>
+    <figure>
+        <img src="plate.webp" srcset="plate-small.webp 1120w, plate.webp 2240w" sizes="(min-width: 1184px) 1120px, 100vw" width="2240" height="1168" alt="An engraving of a printing shop. Two compositors stand at sloped cases and set type. A third man levels a page with a mallet.">
+        <figcaption>Louis-Jacques Goussier drew more than 900 plates for the <em>Encyclopédie</em>. This is a part of the first plate on printing, from 1769.</figcaption>
+    </figure>
+
+    <section class="sample" lang="en" aria-label="Sample text">
+        <p class="large">Our printing-house often wanted sorts, and there was no letter-founder in America; I had seen types cast at James’s in London, but without much attention to the manner; however, I now contrived a mould, made use of the letters we had as puncheons, struck the matrices in lead, and thus supply’d in a pretty tolerable way all deficiencies.</p>
+        <p class="medium">At my first admission into this printing-house I took to working at press, imagining I felt a want of the bodily exercise I had been us’d to in America, where presswork is mix’d with composing. I drank only water; the other workmen, near fifty in number, were great guzzlers of beer. On occasion, I carried up and down stairs a large form of types in each hand, when others carried but one in both hands. They wondered to see, from this and several instances, that the Water-American, as they called me, was stronger than themselves, who drank strong beer!</p>
+        <p class="small">It was a folio, pro patria size, in pica, with long primer notes. I compos’d of it a sheet a day, and Meredith worked it off at press; it was often eleven at night, and sometimes later, before I had finished my distribution for the next day’s work, for the little jobbs sent in by our other friends now and then put us back. But so determin’d I was to continue doing a sheet a day of the folio, that one night, when, having impos’d my forms, I thought my day’s work over, one of them by accident was broken, and two pages reduced to pi, I immediately distributed and compos’d it over again before I went to bed; and this industry, visible to our neighbors, began to give us character and credit.</p>
+        <p class="source"><em>The Autobiography of Benjamin Franklin</em></p>
+    </section>
+
+    <section id="styles">
+        <h2>Styles</h2>
+        <label class="field" hidden>Your text <input id="text" type="text" maxlength="200" autocomplete="off" placeholder="Our printing-house often wanted sorts"></label>
+        <dl class="styles">
+            <dt>Regular</dt><dd class="regular">Our printing-house often wanted sorts</dd>
+            <dt>Italic</dt><dd class="italic">Our printing-house often wanted sorts</dd>
+            <dt>Semibold</dt><dd class="semibold">Our printing-house often wanted sorts</dd>
+            <dt>Semibold italic</dt><dd class="semibold italic">Our printing-house often wanted sorts</dd>
+            <dt>Bold</dt><dd class="bold">Our printing-house often wanted sorts</dd>
+            <dt>Bold italic</dt><dd class="bold italic">Our printing-house often wanted sorts</dd>
+        </dl>
+    </section>
+
+    <section id="changes">
+        <h2>Changes from Libertinus Serif</h2>
+        <p>The letters of the regular style have the same shapes and widths in both fonts. A test book of 521 pages kept all its line breaks. The underlined letters are wrong in Libertinus Serif 7.051.</p>
+        <table>
+            <thead><tr><th scope="col">Libertinus Serif</th><th scope="col">Goussier</th></tr></thead>
+            <tbody class="semibold italic wide">
+                <tr><td class="old"><u>VA</u>NITY <u>FA</u>IR</td><td>VANITY FAIR</td></tr>
+                <tr><th colspan="2" scope="rowgroup">In the semibold italic, each kerning value applies to the wrong letter.</th></tr>
+            </tbody>
+            <tbody class="italic">
+                <tr><td class="old"><u>(f</u>or, you see, Alice had learnt</td><td>(for, you see, Alice had learnt</td></tr>
+                <tr><th colspan="2" scope="rowgroup">In the italics, an f runs into the bracket before it.</th></tr>
+            </tbody>
+            <tbody class="bold italic" lang="vi">
+                <tr><td class="old">Ch<u>ữ</u> tài ch<u>ữ</u> mệnh</td><td>Chữ tài chữ mệnh</td></tr>
+                <tr><th colspan="2" scope="rowgroup" lang="en">In the bold italic, the letters with a horn are missing, and only their accents show.</th></tr>
+            </tbody>
+            <tbody class="bold" lang="vi">
+                <tr><td class="old">TRUY<u>Ệ</u>N KI<u>Ề</u>U</td><td>TRUYỆN KIỀU</td></tr>
+                <tr><th colspan="2" scope="rowgroup" lang="en">In the bold styles, the accents of 15 capitals are too high.</th></tr>
+            </tbody>
+            <tbody class="bold italic" lang="el">
+                <tr><td class="old"><u>Ἐ</u>ν <u>ἀ</u>ρχ<u>ῇ</u> <u>ἦ</u>ν <u>ὁ</u> λόγος</td><td>Ἐν ἀρχῇ ἦν ὁ λόγος</td></tr>
+                <tr><th colspan="2" scope="rowgroup" lang="en">In the bold italic, the Greek letters with accents are too thin.</th></tr>
+            </tbody>
+        </table>
+        <p>Goussier is not complete yet. The semibold italic is as heavy as the bold italic. In the bold italic, some signs are too thin, and some double accents touch. The <a href="https://github.com/getpresswork/goussier#the-changes">list of all changes</a> is on GitHub.</p>
+    </section>
+
+    <section id="characters">
+        <h2>Characters</h2>
+        <dl class="set">
+            <dt>Latin</dt><dd>ABCDEFGHIJKLMNOPQRSTUVWXYZ ÆŒØÞ<br>abcdefghijklmnopqrstuvwxyz æœøþðß<br>ÀÁÂÃÄÅÇÈÉÊËŠŻ àáâãäåçèéêëšż</dd>
+            <dt>Greek</dt><dd lang="el">ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ<br>αβγδεζηθικλμνξοπρστυφχψως<br>ἈἘἨἸὈὙὨῬ ἄᾄᾶᾷἒἦῃὅὗᾧῥ</dd>
+            <dt>Cyrillic</dt><dd lang="ru">АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>абвгдежзийклмнопрстуфхцчшщъыьэюя<br>ЂЄЇЉЊЋЏҐ ђєїљњћџґ</dd>
+            <dt>Signs</dt><dd>. , : ; ! ? ¡ ¿ ‘ ’ “ ” « » ‹ › - – — ( ) [ ] { } &amp; @ § ¶ † ‡ № $ € £ ¥</dd>
+            <dt>Numerals</dt><dd>0123456789 <span class="onum">0123456789</span></dd>
+            <dt>Fractions</dt><dd class="frac">1/2 3/4 7/8 13/16</dd>
+            <dt>Small capitals</dt><dd class="smcp">Benjamin Franklin</dd>
+            <dt>Ligatures</dt><dd>office, fluent, fjord <span class="dlig">act, stone</span></dd>
+        </dl>
+    </section>
+
+    <section id="use">
+        <h2>Use</h2>
+        <p>Install the six files of the download. In Typst, select the family by its name:</p>
+        <pre><code>#set text(font: "Goussier")</code></pre>
+        <p>The folder <code>web</code> of the download has the same fonts for websites:</p>
+        <pre><code>@font-face {
+    font-family: Goussier;
+    src: url(Goussier-Regular.woff2);
+}</code></pre>
+    </section>
+</main>
+
+<footer>
+    <p>Goussier has the <a href="OFL.txt">SIL Open Font License</a>. It comes from <a href="https://github.com/alerque/libertinus">Libertinus</a>, the work of the Libertinus Project Authors, and from Linux Libertine by Philipp H. Poll.</p>
+    <p>The plate is <cite>Imprimerie en lettres, l’opération de la casse</cite>, engraved by Benard. Scan: Smithsonian Libraries.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

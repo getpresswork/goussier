@@ -1,5 +1,6 @@
 attrs==26.1.0
 booleanOperations==0.10.0
+brotli==1.2.1
 cffsubr==0.4.0
 fontMath==0.11.0
 fonttools==4.69.1

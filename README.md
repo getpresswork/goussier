@@ -1,5 +1,7 @@
 # Goussier
 
+[Website and download](https://getpresswork.github.io/goussier/)
+
 Goussier is a serif font family for books. It is a changed version of Libertinus Serif 7.051, and it corrects faults that show on a printed page. It has six styles: regular, semibold, and bold, each with an italic.
 
 Goussier is not complete yet. Its version number is below 1.0 until [Presswork](https://github.com/getpresswork/presswork) includes it.
@@ -10,7 +12,7 @@ Louis-Jacques Goussier drew more than 900 plates for the *Encyclopédie* of Deni
 
 ## Use the font
 
-Download the files in [`fonts`](fonts), and install them. In Typst, select the family by its name:
+Install the six files in [`fonts`](fonts). The [website](https://getpresswork.github.io/goussier/) has them as one download, together with the fonts for websites. In Typst, select the family by its name:
 
 ```typ
 #set text(font: "Goussier")
@@ -47,6 +49,18 @@ FONTS=fonts build/tools/bin/python -m unittest discover -s build/source/tests
 ```
 
 The same patches always give the same files. GitHub builds the fonts for each push, and compares them with the files in `fonts`.
+
+## Build the website
+
+The website is in the folder `website`, and GitHub builds it for each push. To see it on your computer:
+
+```sh
+build/tools/bin/python website/build.py build/website
+WEBSITE=build/website build/tools/bin/python -m unittest discover -s website
+build/tools/bin/python -m http.server --directory build/website
+```
+
+The folder `website/libertinus` has the letters of Libertinus Serif 7.051 for the comparison. After a change of the text in the comparison, download [Libertinus 7.051](https://github.com/alerque/libertinus/releases/tag/v7.051), and run `website/build.py --libertinus FOLDER` with the folder of its OTF files.
 
 ## Change a patch
 
