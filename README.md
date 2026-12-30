@@ -4,7 +4,7 @@ Goussier is a serif font family for books. It is a changed version of Libertinus
 
 Goussier is not complete yet. Its version number is below 1.0 until [Presswork](https://github.com/getpresswork/presswork) includes it.
 
-![The same four passages in Libertinus Serif and in Goussier](before-after.png)
+![The same four passages in Libertinus Serif and in Goussier, with marks at the faults of Libertinus Serif](before-after.png)
 
 Louis-Jacques Goussier drew more than 900 plates for the *Encyclopédie* of Denis Diderot. Some of them show how to set and print a page.
 
@@ -28,9 +28,10 @@ This repository contains no changed copy of the Libertinus sources. Each change 
 | 2 | The closing square bracket of the semibold styles has the correct distance to the letter before it. |
 | 3 | Pairs that touched each other have more room, for example "(f" and "gj" in the italic styles. |
 | 4 | The Vietnamese letters with a horn are complete in the bold italic. |
-| 5 | The Greek letters with accents have the correct weight in the bold italic. |
-| 6 | The accents of 15 capital letters have the correct height in the bold styles. |
-| 7 | The family has its own name. |
+| 5 | The Greek capitals with accents have the correct width in the semibold italic. |
+| 6 | The Greek letters with accents have the correct weight and width in the bold italic. |
+| 7 | The accents of 15 capital letters have the correct height in the bold styles. |
+| 8 | The family has its own name. |
 
 The letters of the regular style have the same shapes and the same widths as in Libertinus Serif.
 

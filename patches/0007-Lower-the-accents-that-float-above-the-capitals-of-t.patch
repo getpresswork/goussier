@@ -18,11 +18,11 @@ Use the position of the same accent on a letter such as A or O.
  create mode 100644 tests/test_accents.py
 
 diff --git a/FONTLOG.txt b/FONTLOG.txt
-index 5e2e25b..bced90e 100644
+index 9031f3a..aa7bff0 100644
 --- a/FONTLOG.txt
 +++ b/FONTLOG.txt
-@@ -61,6 +61,8 @@ Changes after version 7.051
-   accent. The hook of five small letters now stands above the letter.
+@@ -63,6 +63,8 @@ Changes after version 7.051
+   plain capitals at their right side.
  - Serif Bold Italic: give the Greek letters with accents the weight of the
    style. They had the thin outlines of the Italic.
 +- Serif Bold and Bold Italic: put the accents of 15 capital letters at the
@@ -134,7 +134,7 @@ index f76651c..1b40cfd 100644
  
  StartChar: ygrave
 diff --git a/sources/LibertinusSerif-BoldItalic.sfd b/sources/LibertinusSerif-BoldItalic.sfd
-index da89226..a82c5e1 100644
+index 5eefb3f..d5d8b18 100644
 --- a/sources/LibertinusSerif-BoldItalic.sfd
 +++ b/sources/LibertinusSerif-BoldItalic.sfd
 @@ -2780,7 +2780,7 @@ GlyphClass: 2

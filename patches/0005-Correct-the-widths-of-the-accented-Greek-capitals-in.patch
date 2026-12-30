@@ -1,0 +1,603 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: The Presswork Authors <presswork@localhost>
+Date: Wed, 30 Dec 2026 20:05:53 +0000
+Subject: [PATCH] Correct the widths of the accented Greek capitals in the
+ Semibold Italic
+
+A capital E with a breathing had 61 units too much at its right side, so
+a gap followed the first letter of the word for "in". A capital H had 69
+units too few, and touched the next letter.
+
+Give each capital the room of the plain letter at its right side.
+---
+ FONTLOG.txt                                |   2 +
+ sources/LibertinusSerif-SemiboldItalic.sfd | 112 ++++++++++-----------
+ tests/fonts.py                             |   8 ++
+ tests/test_greek_capitals.py               |  28 ++++++
+ 4 files changed, 94 insertions(+), 56 deletions(-)
+ create mode 100644 tests/test_greek_capitals.py
+
+diff --git a/FONTLOG.txt b/FONTLOG.txt
+index edcecd5..f93cfa6 100644
+--- a/FONTLOG.txt
++++ b/FONTLOG.txt
+@@ -59,6 +59,8 @@ Changes after version 7.051
+ - Serif Bold Italic: draw the Vietnamese letters with a horn. The four plain
+   letters were missing, and the 20 letters with an accent showed only the
+   accent. The hook of five small letters now stands above the letter.
++- Serif Semibold Italic: give the Greek capitals with accents the room of the
++  plain capitals at their right side.
+ 
+ 27 September 2024 (Caleb Maclennan) <Libertinus> Version 7.051
+ - Re-typeset multilingual sample pages
+diff --git a/sources/LibertinusSerif-SemiboldItalic.sfd b/sources/LibertinusSerif-SemiboldItalic.sfd
+index f875a0b..c8b6624 100644
+--- a/sources/LibertinusSerif-SemiboldItalic.sfd
++++ b/sources/LibertinusSerif-SemiboldItalic.sfd
+@@ -22821,7 +22821,7 @@ EndChar
+ 
+ StartChar: Etatonos
+ Encoding: 905 905 726
+-Width: 826
++Width: 912
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -22832,7 +22832,7 @@ EndChar
+ 
+ StartChar: Iotatonos
+ Encoding: 906 906 727
+-Width: 375
++Width: 399
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -22854,7 +22854,7 @@ EndChar
+ 
+ StartChar: Upsilontonos
+ Encoding: 910 910 729
+-Width: 748
++Width: 742
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -22865,7 +22865,7 @@ EndChar
+ 
+ StartChar: Omegatonos
+ Encoding: 911 911 730
+-Width: 729
++Width: 739
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34196,7 +34196,7 @@ EndChar
+ 
+ StartChar: uni1F18
+ Encoding: 7960 7960 1230
+-Width: 710
++Width: 649
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34207,7 +34207,7 @@ EndChar
+ 
+ StartChar: uni1F19
+ Encoding: 7961 7961 1231
+-Width: 675
++Width: 615
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34218,7 +34218,7 @@ EndChar
+ 
+ StartChar: uni1F1A
+ Encoding: 7962 7962 1232
+-Width: 787
++Width: 726
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34229,7 +34229,7 @@ EndChar
+ 
+ StartChar: uni1F1B
+ Encoding: 7963 7963 1233
+-Width: 797
++Width: 737
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34240,7 +34240,7 @@ EndChar
+ 
+ StartChar: uni1F1C
+ Encoding: 7964 7964 1234
+-Width: 782
++Width: 721
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34251,7 +34251,7 @@ EndChar
+ 
+ StartChar: uni1F1D
+ Encoding: 7965 7965 1235
+-Width: 796
++Width: 735
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34350,7 +34350,7 @@ EndChar
+ 
+ StartChar: uni1F28
+ Encoding: 7976 7976 1244
+-Width: 836
++Width: 904
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34361,7 +34361,7 @@ EndChar
+ 
+ StartChar: uni1F29
+ Encoding: 7977 7977 1245
+-Width: 833
++Width: 902
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34372,7 +34372,7 @@ EndChar
+ 
+ StartChar: uni1F2A
+ Encoding: 7978 7978 1246
+-Width: 980
++Width: 1049
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34383,7 +34383,7 @@ EndChar
+ 
+ StartChar: uni1F2B
+ Encoding: 7979 7979 1247
+-Width: 998
++Width: 1066
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34394,7 +34394,7 @@ EndChar
+ 
+ StartChar: uni1F2C
+ Encoding: 7980 7980 1248
+-Width: 982
++Width: 1050
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34405,7 +34405,7 @@ EndChar
+ 
+ StartChar: uni1F2D
+ Encoding: 7981 7981 1249
+-Width: 994
++Width: 1062
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34416,7 +34416,7 @@ EndChar
+ 
+ StartChar: uni1F2E
+ Encoding: 7982 7982 1250
+-Width: 961
++Width: 1030
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34427,7 +34427,7 @@ EndChar
+ 
+ StartChar: uni1F2F
+ Encoding: 7983 7983 1251
+-Width: 980
++Width: 1048
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34526,7 +34526,7 @@ EndChar
+ 
+ StartChar: uni1F38
+ Encoding: 7992 7992 1260
+-Width: 408
++Width: 402
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34548,7 +34548,7 @@ EndChar
+ 
+ StartChar: uni1F3A
+ Encoding: 7994 7994 1262
+-Width: 524
++Width: 546
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34559,7 +34559,7 @@ EndChar
+ 
+ StartChar: uni1F3B
+ Encoding: 7995 7995 1263
+-Width: 513
++Width: 534
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34570,7 +34570,7 @@ EndChar
+ 
+ StartChar: uni1F3C
+ Encoding: 7996 7996 1264
+-Width: 517
++Width: 538
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34581,7 +34581,7 @@ EndChar
+ 
+ StartChar: uni1F3D
+ Encoding: 7997 7997 1265
+-Width: 517
++Width: 538
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34592,7 +34592,7 @@ EndChar
+ 
+ StartChar: uni1F3E
+ Encoding: 7998 7998 1266
+-Width: 490
++Width: 511
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -34603,7 +34603,7 @@ EndChar
+ 
+ StartChar: uni1F3F
+ Encoding: 7999 7999 1267
+-Width: 504
++Width: 525
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34834,7 +34834,7 @@ EndChar
+ 
+ StartChar: uni1F59
+ Encoding: 8025 8025 1288
+-Width: 789
++Width: 780
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34845,7 +34845,7 @@ EndChar
+ 
+ StartChar: uni1F5B
+ Encoding: 8027 8027 1289
+-Width: 954
++Width: 946
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34856,7 +34856,7 @@ EndChar
+ 
+ StartChar: uni1F5D
+ Encoding: 8029 8029 1290
+-Width: 955
++Width: 947
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -34867,7 +34867,7 @@ EndChar
+ 
+ StartChar: uni1F5F
+ Encoding: 8031 8031 1291
+-Width: 886
++Width: 878
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35465,7 +35465,7 @@ EndChar
+ 
+ StartChar: uni1F98
+ Encoding: 8088 8088 1346
+-Width: 1049
++Width: 1120
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35476,7 +35476,7 @@ EndChar
+ 
+ StartChar: uni1F99
+ Encoding: 8089 8089 1347
+-Width: 1047
++Width: 1118
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35487,7 +35487,7 @@ EndChar
+ 
+ StartChar: uni1F9A
+ Encoding: 8090 8090 1348
+-Width: 1194
++Width: 1265
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35498,7 +35498,7 @@ EndChar
+ 
+ StartChar: uni1F9B
+ Encoding: 8091 8091 1349
+-Width: 1211
++Width: 1282
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35509,7 +35509,7 @@ EndChar
+ 
+ StartChar: uni1F9C
+ Encoding: 8092 8092 1350
+-Width: 1195
++Width: 1266
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35520,7 +35520,7 @@ EndChar
+ 
+ StartChar: uni1F9D
+ Encoding: 8093 8093 1351
+-Width: 1207
++Width: 1278
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35531,7 +35531,7 @@ EndChar
+ 
+ StartChar: uni1F9E
+ Encoding: 8094 8094 1352
+-Width: 1175
++Width: 1246
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35542,7 +35542,7 @@ EndChar
+ 
+ StartChar: uni1F9F
+ Encoding: 8095 8095 1353
+-Width: 1193
++Width: 1264
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35641,7 +35641,7 @@ EndChar
+ 
+ StartChar: uni1FA8
+ Encoding: 8104 8104 1362
+-Width: 986
++Width: 1037
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35652,7 +35652,7 @@ EndChar
+ 
+ StartChar: uni1FA9
+ Encoding: 8105 8105 1363
+-Width: 1000
++Width: 1042
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35663,7 +35663,7 @@ EndChar
+ 
+ StartChar: uni1FAA
+ Encoding: 8106 8106 1364
+-Width: 1154
++Width: 1211
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35674,7 +35674,7 @@ EndChar
+ 
+ StartChar: uni1FAB
+ Encoding: 8107 8107 1365
+-Width: 1164
++Width: 1215
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35685,7 +35685,7 @@ EndChar
+ 
+ StartChar: uni1FAC
+ Encoding: 8108 8108 1366
+-Width: 1091
++Width: 1143
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35696,7 +35696,7 @@ EndChar
+ 
+ StartChar: uni1FAD
+ Encoding: 8109 8109 1367
+-Width: 1118
++Width: 1170
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35707,7 +35707,7 @@ EndChar
+ 
+ StartChar: uni1FAE
+ Encoding: 8110 8110 1368
+-Width: 1104
++Width: 1155
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -35718,7 +35718,7 @@ EndChar
+ 
+ StartChar: uni1FAF
+ Encoding: 8111 8111 1369
+-Width: 1118
++Width: 1170
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -36008,7 +36008,7 @@ EndChar
+ 
+ StartChar: uni1FC8
+ Encoding: 8136 8136 1392
+-Width: 729
++Width: 668
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -36019,7 +36019,7 @@ EndChar
+ 
+ StartChar: uni1FC9
+ Encoding: 8137 8137 1393
+-Width: 701
++Width: 640
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -36030,7 +36030,7 @@ EndChar
+ 
+ StartChar: uni1FCA
+ Encoding: 8138 8138 1394
+-Width: 849
++Width: 917
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -36041,7 +36041,7 @@ EndChar
+ 
+ StartChar: uni1FCB
+ Encoding: 8139 8139 1395
+-Width: 841
++Width: 909
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -36203,7 +36203,7 @@ EndChar
+ 
+ StartChar: uni1FD9
+ Encoding: 8153 8153 1407
+-Width: 342
++Width: 350
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -36214,7 +36214,7 @@ EndChar
+ 
+ StartChar: uni1FDA
+ Encoding: 8154 8154 1408
+-Width: 338
++Width: 370
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -36442,7 +36442,7 @@ EndChar
+ 
+ StartChar: uni1FEA
+ Encoding: 8170 8170 1423
+-Width: 767
++Width: 758
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+@@ -36453,7 +36453,7 @@ EndChar
+ 
+ StartChar: uni1FEB
+ Encoding: 8171 8171 1424
+-Width: 795
++Width: 787
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -36463,7 +36463,7 @@ EndChar
+ 
+ StartChar: uni1FEC
+ Encoding: 8172 8172 1425
+-Width: 638
++Width: 716
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -36585,7 +36585,7 @@ EndChar
+ 
+ StartChar: uni1FF9
+ Encoding: 8185 8185 1435
+-Width: 734
++Width: 768
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+@@ -36596,7 +36596,7 @@ EndChar
+ 
+ StartChar: uni1FFA
+ Encoding: 8186 8186 1436
+-Width: 717
++Width: 814
+ GlyphClass: 3
+ Flags: MW
+ LayerCount: 2
+diff --git a/tests/fonts.py b/tests/fonts.py
+index e856af5..e0f232f 100644
+--- a/tests/fonts.py
++++ b/tests/fonts.py
+@@ -10,6 +10,7 @@ from pathlib import Path
+ import uharfbuzz
+ from fontTools.pens.areaPen import AreaPen
+ from fontTools.pens.basePen import BasePen
++from fontTools.pens.boundsPen import BoundsPen
+ from fontTools.ttLib import TTFont
+ 
+ FOLDER = Path(os.environ.get("FONTS", "build"))
+@@ -102,6 +103,13 @@ class Style:
+         """Give the height of the top of the ink of a character."""
+         return max(self.rows(self.characters[ord(character)])) * STEP
+ 
++    def room(self, character):
++        """Give the distance from the ink of a character to the end of its width."""
++        name = self.characters[ord(character)]
++        pen = BoundsPen(self.glyphs)
++        self.glyphs[name].draw(pen)
++        return self.glyphs[name].width - pen.bounds[2]
++
+     def gap(self, pair):
+         """Give the smallest distance between the ink of the two glyphs of a pair.
+ 
+diff --git a/tests/test_greek_capitals.py b/tests/test_greek_capitals.py
+new file mode 100644
+index 0000000..b8d12ed
+--- /dev/null
++++ b/tests/test_greek_capitals.py
+@@ -0,0 +1,28 @@
++import unicodedata
++import unittest
++
++from fonts import style
++
++STYLES = ("SemiboldItalic",)
++CAPITALS = [
++    chr(code)
++    for code in (*range(0x386, 0x390), *range(0x1F08, 0x1FFD))
++    if unicodedata.category(chr(code)) == "Lu"
++]
++
++
++class GreekCapitalTest(unittest.TestCase):
++    def test_an_accent_does_not_change_the_room_after_a_capital(self):
++        for name in STYLES:
++            for character in CAPITALS:
++                plain = unicodedata.normalize("NFD", character)[0]
++                if plain == character:
++                    continue
++                with self.subTest(name, character=character):
++                    self.assertAlmostEqual(
++                        style(name).room(character), style(name).room(plain), delta=10
++                    )
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+
