@@ -13,7 +13,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "0.100"
+VERSION = "0.110"
 DATE = 1798588800  # 30 December 2026, the time in the fonts, so that each build is the same
 
 UPSTREAM = "https://github.com/alerque/libertinus.git"
