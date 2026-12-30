@@ -316,6 +316,14 @@ td {
     line-height: 1.2;
 }
 
+#letters td {
+    font-size: 60px;
+}
+
+.line {
+    margin-top: 28px;
+}
+
 .old {
     font-family: Libertinus, Fallback, serif;
 }
@@ -432,6 +440,14 @@ footer {
     .wide td {
         font-size: 27px;
         line-height: 1.4;
+    }
+
+    #letters td {
+        font-size: 21px;
+    }
+
+    .line img {
+        aspect-ratio: auto;
     }
 
     th {
