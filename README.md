@@ -1,1 +1,72 @@
-# goussier
+# Goussier
+
+Goussier is a serif font family for books. It is a changed version of Libertinus Serif 7.051, and it corrects faults that show on a printed page. It has six styles: regular, semibold, and bold, each with an italic.
+
+Goussier is not complete yet. Its version number is below 1.0 until [Presswork](https://github.com/getpresswork/presswork) includes it.
+
+![The same four passages in Libertinus Serif and in Goussier](before-after.png)
+
+Louis-Jacques Goussier drew more than 900 plates for the *Encyclopédie* of Denis Diderot. Some of them show how to set and print a page.
+
+## Use the font
+
+Download the files in [`fonts`](fonts), and install them. In Typst, select the family by its name:
+
+```typ
+#set text(font: "Goussier")
+```
+
+A document that asks for Libertinus Serif continues to use Libertinus Serif.
+
+## The changes
+
+This repository contains no changed copy of the Libertinus sources. Each change is a patch with its own tests, and the build applies the patches in sequence.
+
+| Patch | Effect |
+| --- | --- |
+| 1 | The kerning of the semibold italic is correct. In Libertinus Serif, its values apply to the wrong letters. |
+| 2 | The closing square bracket of the semibold styles has the correct distance to the letter before it. |
+| 3 | Pairs that touched each other have more room, for example "(f" and "gj" in the italic styles. |
+| 4 | The Vietnamese letters with a horn are complete in the bold italic. |
+| 5 | The Greek letters with accents have the correct weight in the bold italic. |
+| 6 | The accents of 15 capital letters have the correct height in the bold styles. |
+| 7 | The family has its own name. |
+
+The letters of the regular style have the same shapes and the same widths as in Libertinus Serif.
+
+## Build the fonts
+
+You need Git and Python 3.12 or later.
+
+```sh
+python3 -m venv build/tools
+build/tools/bin/pip install --requirement requirements.txt
+build/tools/bin/python build.py
+FONTS=fonts build/tools/bin/python -m unittest discover -s build/source/tests
+```
+
+The same patches always give the same files. GitHub builds the fonts for each push, and compares them with the files in `fonts`.
+
+## Change a patch
+
+1. Clone the sources, and apply the patches. Each patch becomes one commit:
+
+   ```sh
+   git clone --branch v7.051 https://github.com/alerque/libertinus.git ../goussier-source
+   git -C ../goussier-source switch --create goussier
+   git -C ../goussier-source am "$PWD"/patches/*.patch
+   ```
+
+2. Change the sources in the clone, and commit the change with its tests.
+3. Write the commits into this repository:
+
+   ```sh
+   rm patches/*.patch
+   git -C ../goussier-source format-patch --zero-commit --no-numbered --output-directory "$PWD/patches" v7.051
+   ```
+
+4. Build the fonts, run the tests, and commit the patches together with the new fonts.
+
+## License
+
+The font, its patches, and its build script have the [SIL Open Font License 1.1](OFL.txt). [Libertinus](https://github.com/alerque/libertinus) is the work of the Libertinus Project Authors, and comes from Linux Libertine by Philipp H. Poll.

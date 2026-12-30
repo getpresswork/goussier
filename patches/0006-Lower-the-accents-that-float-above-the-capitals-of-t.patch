@@ -1,0 +1,258 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: The Presswork Authors <presswork@localhost>
+Date: Wed, 30 Dec 2026 19:09:55 +0000
+Subject: [PATCH] Lower the accents that float above the capitals of the bold
+ Serif
+
+The accents of the bold styles have the height for a capital letter in
+their own outlines. A group of Vietnamese and Welsh capitals moved them up
+a second time, so they stood up to 167 units too high.
+
+Use the position of the same accent on a letter such as A or O.
+---
+ FONTLOG.txt                            |  2 ++
+ sources/LibertinusSerif-Bold.sfd       | 22 +++++++++++-----------
+ sources/LibertinusSerif-BoldItalic.sfd | 20 ++++++++++----------
+ tests/test_accents.py                  | 20 ++++++++++++++++++++
+ 4 files changed, 43 insertions(+), 21 deletions(-)
+ create mode 100644 tests/test_accents.py
+
+diff --git a/FONTLOG.txt b/FONTLOG.txt
+index 5e2e25b..bced90e 100644
+--- a/FONTLOG.txt
++++ b/FONTLOG.txt
+@@ -61,6 +61,8 @@ Changes after version 7.051
+   accent. The hook of five small letters now stands above the letter.
+ - Serif Bold Italic: give the Greek letters with accents the weight of the
+   style. They had the thin outlines of the Italic.
++- Serif Bold and Bold Italic: put the accents of 15 capital letters at the
++  height that they have on the other capital letters.
+ 
+ 27 September 2024 (Caleb Maclennan) <Libertinus> Version 7.051
+ - Re-typeset multilingual sample pages
+diff --git a/sources/LibertinusSerif-Bold.sfd b/sources/LibertinusSerif-Bold.sfd
+index f76651c..1b40cfd 100644
+--- a/sources/LibertinusSerif-Bold.sfd
++++ b/sources/LibertinusSerif-Bold.sfd
+@@ -18290,7 +18290,7 @@ SplineSet
+  514.6 613 l 1
+  527.5 608.8 556.3 608.8 574.5 613 c 1
+ EndSplineSet
+-Refer: 2228 -1 N 1 0 0 1 584 127 2
++Refer: 2228 -1 N 1 0 0 1 584 0 2
+ EndChar
+ 
+ StartChar: wgrave
+@@ -18311,7 +18311,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 2229 -1 N 1 0 0 1 667 126 2
++Refer: 2229 -1 N 1 0 0 1 667 0 2
+ Refer: 272 87 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -18465,7 +18465,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 2230 -1 N 1 0 0 1 457 166 2
++Refer: 2230 -1 N 1 0 0 1 457 0 2
+ Refer: 275 90 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -18848,7 +18848,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 2230 -1 N 1 0 0 1 490 165 2
++Refer: 2230 -1 N 1 0 0 1 490 0 2
+ Refer: 843 7840 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -19345,7 +19345,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 2230 -1 N 1 0 0 1 411 167 2
++Refer: 2230 -1 N 1 0 0 1 411 0 2
+ Refer: 867 7864 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -19634,7 +19634,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 2230 -1 N 1 0 0 1 480 167 2
++Refer: 2230 -1 N 1 0 0 1 480 0 2
+ Refer: 887 7884 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -19656,7 +19656,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 2229 -1 N 1 0 0 1 554 127 2
++Refer: 2229 -1 N 1 0 0 1 554 0 2
+ Refer: 505 416 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -19701,7 +19701,7 @@ SplineSet
+  485 32 543 141.9 543 308 c 0
+  543 511 458 616 351 616 c 0
+ EndSplineSet
+-Refer: 2228 -1 N 1 0 0 1 508 126 2
++Refer: 2228 -1 N 1 0 0 1 508 0 2
+ EndChar
+ 
+ StartChar: uni1EDD
+@@ -19844,7 +19844,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 2229 -1 N 1 0 0 1 564 127 2
++Refer: 2229 -1 N 1 0 0 1 564 0 2
+ Refer: 510 431 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -19903,7 +19903,7 @@ SplineSet
+  700 770 728 733 728 686 c 0
+  728 643 700 613 656 613 c 0
+ EndSplineSet
+-Refer: 2228 -1 N 1 0 0 1 505 127 2
++Refer: 2228 -1 N 1 0 0 1 505 0 2
+ EndChar
+ 
+ StartChar: uni1EEB
+@@ -20066,7 +20066,7 @@ SplineSet
+  391 329.4 387 307.5 387 267.7 c 2
+  387 122 l 2
+ EndSplineSet
+-Refer: 2228 -1 N 1 0 0 1 444 126 2
++Refer: 2228 -1 N 1 0 0 1 444 0 2
+ EndChar
+ 
+ StartChar: ygrave
+diff --git a/sources/LibertinusSerif-BoldItalic.sfd b/sources/LibertinusSerif-BoldItalic.sfd
+index da89226..a82c5e1 100644
+--- a/sources/LibertinusSerif-BoldItalic.sfd
++++ b/sources/LibertinusSerif-BoldItalic.sfd
+@@ -2780,7 +2780,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1510 -1 N 1 0 0 1 726 56 2
++Refer: 1510 -1 N 1 0 0 1 726 0 2
+ Refer: 201 75 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -2982,7 +2982,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1510 -1 N 1 0 0 1 731 46 2
++Refer: 1510 -1 N 1 0 0 1 731 0 2
+ Refer: 203 77 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -3344,7 +3344,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1510 -1 N 1 0 0 1 621 56 2
++Refer: 1510 -1 N 1 0 0 1 621 0 2
+ Refer: 206 80 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -11522,7 +11522,7 @@ SplineSet
+  613 613 l 1
+  613 613 642 607 671 613 c 1
+ EndSplineSet
+-Refer: 1509 -1 N 1 0 0 1 584 127 2
++Refer: 1509 -1 N 1 0 0 1 584 0 2
+ EndChar
+ 
+ StartChar: wgrave
+@@ -11543,7 +11543,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1510 -1 N 1 0 0 1 667 126 2
++Refer: 1510 -1 N 1 0 0 1 667 0 2
+ Refer: 213 87 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -12252,7 +12252,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1511 -1 N 1 0 0 1 490 165 2
++Refer: 1511 -1 N 1 0 0 1 490 0 2
+ Refer: 507 7840 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -12484,7 +12484,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1513 -1 N 1 0 0 1 516 147 2
++Refer: 1513 -1 N 1 0 0 1 516 0 2
+ Refer: 507 7840 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -12770,7 +12770,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1511 -1 N 1 0 0 1 411 167 2
++Refer: 1511 -1 N 1 0 0 1 411 0 2
+ Refer: 531 7864 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -13100,7 +13100,7 @@ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+ Fore
+-Refer: 1511 -1 N 1 0 0 1 480 167 2
++Refer: 1511 -1 N 1 0 0 1 480 0 2
+ Refer: 551 7884 N 1 0 0 1 0 0 2
+ EndChar
+ 
+@@ -13493,7 +13493,7 @@ SplineSet
+  455 330 448 308 440 268 c 2
+  411 122 l 2
+ EndSplineSet
+-Refer: 1509 -1 N 1 0 0 1 444 126 2
++Refer: 1509 -1 N 1 0 0 1 444 0 2
+ EndChar
+ 
+ StartChar: ygrave
+diff --git a/tests/test_accents.py b/tests/test_accents.py
+new file mode 100644
+index 0000000..22215df
+--- /dev/null
++++ b/tests/test_accents.py
+@@ -0,0 +1,20 @@
++import unittest
++
++from fonts import STYLES, style
++
++# Letters with one accent above, and a letter of the same height with the same accent.
++SAME_ACCENT = ("ẬÂ", "ỘÔ", "ỆÊ", "ẐĈ", "ẂÝ", "ẀÀ", "ỲÀ", "ỚÓ", "ỜÒ", "ỨÚ", "ỪÙ", "ẶĂ", "ḰÝ", "ṔÝ", "ḾÝ")
++
++
++class AccentTest(unittest.TestCase):
++    def test_an_accent_has_the_same_height_on_each_capital_letter(self):
++        for name in STYLES:
++            for character, model in SAME_ACCENT:
++                with self.subTest(name, character=character):
++                    self.assertAlmostEqual(
++                        style(name).height(character), style(name).height(model), delta=40
++                    )
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+

@@ -1,0 +1,410 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: The Presswork Authors <presswork@localhost>
+Date: Wed, 30 Dec 2026 19:03:58 +0000
+Subject: [PATCH] Give more room to the letters of the Serif that touch each
+ other
+
+An f touched the b in "surfboard" and the dieresis in "naif". In the
+italic styles, the tail of an f or a sharp s crossed the opening bracket,
+and the tails of g and j crossed.
+
+Add one file for each style with the room for these pairs. The build adds
+the file to the kerning of the source, for the same languages: a language
+that has only a part of the kerning would lose the rest.
+
+The room between g and f in the italic styles stays as it is. The tails
+touch, but with room between them a word such as "Bergfried" falls into
+two parts.
+---
+ CONTRIBUTING.md                               |  7 +++
+ FONTLOG.txt                                   |  4 ++
+ fontship.mk                                   |  3 +-
+ .../features/spacing/LibertinusSerif-Bold.fea | 31 +++++++++++++
+ .../spacing/LibertinusSerif-BoldItalic.fea    | 28 ++++++++++++
+ .../spacing/LibertinusSerif-Italic.fea        | 30 +++++++++++++
+ .../spacing/LibertinusSerif-Regular.fea       | 27 ++++++++++++
+ .../spacing/LibertinusSerif-Semibold.fea      | 31 +++++++++++++
+ .../LibertinusSerif-SemiboldItalic.fea        | 23 ++++++++++
+ sources/features/spacing/languages.fea        | 16 +++++++
+ tests/test_spacing.py                         | 43 +++++++++++++++++++
+ tools/build.py                                | 16 +++++++
+ 12 files changed, 258 insertions(+), 1 deletion(-)
+ create mode 100644 sources/features/spacing/LibertinusSerif-Bold.fea
+ create mode 100644 sources/features/spacing/LibertinusSerif-BoldItalic.fea
+ create mode 100644 sources/features/spacing/LibertinusSerif-Italic.fea
+ create mode 100644 sources/features/spacing/LibertinusSerif-Regular.fea
+ create mode 100644 sources/features/spacing/LibertinusSerif-Semibold.fea
+ create mode 100644 sources/features/spacing/LibertinusSerif-SemiboldItalic.fea
+ create mode 100644 sources/features/spacing/languages.fea
+ create mode 100644 tests/test_spacing.py
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index c7832f3..a98f00a 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -19,6 +19,13 @@ After modifying the `.sfd` files, and before committing the changes, you can aut
+ 
+     fontship make normalize
+ 
++## Room between letters
++
++The classes for kerning are in the `.sfd` files.
++Pairs of letters that touch each other have a file of their own for each style, in `sources/features/spacing`.
++The build adds the values of this file to the kerning of the `.sfd` file.
++If you add a language to `languages.fea`, make sure that the `.sfd` file has the kerning for it too.
++
+ ## Tests
+ 
+ The tests measure the built fonts of the serif family.
+diff --git a/FONTLOG.txt b/FONTLOG.txt
+index f65379f..fb4f4a7 100644
+--- a/FONTLOG.txt
++++ b/FONTLOG.txt
+@@ -52,6 +52,10 @@ Changes after version 7.051
+ - Serif Semibold and Semibold Italic: move the closing square bracket to the
+   middle of its width. It touched the letter before it and had a hole after
+   it.
++- Serif: more room for pairs that touched each other: f before b, i with a
++  dieresis or a grave accent, and closing brackets; opening brackets before
++  f, long s, sharp s, and j in the italic styles; g, q, and Q before j. The
++  values are in sources/features/spacing, one file for each style.
+ 
+ 27 September 2024 (Caleb Maclennan) <Libertinus> Version 7.051
+ - Re-typeset multilingual sample pages
+diff --git a/fontship.mk b/fontship.mk
+index 620fc26..ea604b3 100644
+--- a/fontship.mk
++++ b/fontship.mk
+@@ -1,6 +1,7 @@
+ STATICWOFF =
+ 
+ GSUB = sources/features/gsub.fea
++SPACING = $(wildcard sources/features/spacing/*.fea)
+ DOCSDIR = documentation
+ TOOLSDIR = tools
+ 
+@@ -19,7 +20,7 @@ nofea=$(strip $(foreach f,Initials Keyboard Mono,$(findstring $f,$1)))
+ 
+ define otf_instance_template =
+ 
+-$$(BUILDDIR)/$1-%-instance.otf: $$(BUILDDIR)/$1-%-normalized.sfd $(GSUB) $(BUILD)
++$$(BUILDDIR)/$1-%-instance.otf: $$(BUILDDIR)/$1-%-normalized.sfd $(GSUB) $(SPACING) $(BUILD)
+ 	$$(PYTHON) $(BUILD) \
+ 		--input=$$< \
+ 		--output=$$@ \
+diff --git a/sources/features/spacing/LibertinusSerif-Bold.fea b/sources/features/spacing/LibertinusSerif-Bold.fea
+new file mode 100644
+index 0000000..2410616
+--- /dev/null
++++ b/sources/features/spacing/LibertinusSerif-Bold.fea
+@@ -0,0 +1,31 @@
++@SPACING_SHORT_F = [f.short];
++@SPACING_B = [b thorn uni1E03 uni1E05 uni1E07 uni0180];
++@SPACING_I_DIERESIS = [idieresis];
++@SPACING_I_GRAVE = [igrave];
++@SPACING_SHORT_FF = [f_f.short];
++@SPACING_PARENTHESIS = [parenright];
++@SPACING_OPEN = [parenleft bracketleft braceleft];
++@SPACING_J = [j jcircumflex];
++@SPACING_CLOSE = [parenright bracketright braceright];
++@SPACING_G = [g gcircumflex gbreve gdotaccent uni0123 gcaron uni01F5];
++@SPACING_Q = [q];
++@SPACING_CAP_Q = [Q];
++@SPACING_CAP_J = [J Jcircumflex];
++
++lookup spacing {
++    pos @SPACING_SHORT_F @SPACING_B 35;
++    pos @SPACING_SHORT_F @SPACING_I_DIERESIS 30;
++    pos @SPACING_SHORT_F @SPACING_I_GRAVE 15;
++    pos @SPACING_SHORT_FF @SPACING_B 45;
++    pos @SPACING_SHORT_FF @SPACING_I_DIERESIS 40;
++    pos @SPACING_SHORT_FF @SPACING_I_GRAVE 25;
++    pos @SPACING_SHORT_FF @SPACING_PARENTHESIS 10;
++    pos @SPACING_OPEN @SPACING_J 15;
++    pos @SPACING_CLOSE @SPACING_J 15;
++    pos @SPACING_G @SPACING_J 30;
++    pos @SPACING_Q @SPACING_J 65;
++    pos @SPACING_CAP_Q @SPACING_J 60;
++    pos @SPACING_CAP_Q @SPACING_CAP_J 55;
++} spacing;
++
++#include "languages.fea"
+diff --git a/sources/features/spacing/LibertinusSerif-BoldItalic.fea b/sources/features/spacing/LibertinusSerif-BoldItalic.fea
+new file mode 100644
+index 0000000..99260f9
+--- /dev/null
++++ b/sources/features/spacing/LibertinusSerif-BoldItalic.fea
+@@ -0,0 +1,28 @@
++@SPACING_SHORT_F = [f.short];
++@SPACING_I_DIERESIS = [idieresis];
++@SPACING_SHORT_FF = [f_f.short];
++@SPACING_OPEN = [parenleft bracketleft braceleft];
++@SPACING_F = [f f.short f_f f_f.short f_i f_l f_f_i f_f_l f_h f_f_h f_k f_f_k f_t f_j f_f_j];
++@SPACING_LONG_S = [longs longs_longs longs_t longs_i longs_l longs_h longs_longs_i longs_longs_l
++    longs_s];
++@SPACING_SHARP_S = [germandbls];
++@SPACING_CLOSE = [parenright bracketright braceright];
++@SPACING_J = [j jcircumflex];
++@SPACING_G = [g gcircumflex gbreve gdotaccent uni0123];
++@SPACING_CAP_Q = [Q];
++
++lookup spacing {
++    pos @SPACING_SHORT_F @SPACING_I_DIERESIS 15;
++    pos @SPACING_SHORT_FF @SPACING_I_DIERESIS 20;
++    pos @SPACING_OPEN @SPACING_F 55;
++    pos @SPACING_OPEN @SPACING_LONG_S 85;
++    pos @SPACING_OPEN @SPACING_SHARP_S 70;
++    pos @SPACING_CLOSE @SPACING_F 15;
++    pos @SPACING_CLOSE @SPACING_LONG_S 50;
++    pos @SPACING_CLOSE @SPACING_SHARP_S 30;
++    pos @SPACING_CLOSE @SPACING_J 15;
++    pos @SPACING_G @SPACING_J 55;
++    pos @SPACING_CAP_Q @SPACING_J 35;
++} spacing;
++
++#include "languages.fea"
+diff --git a/sources/features/spacing/LibertinusSerif-Italic.fea b/sources/features/spacing/LibertinusSerif-Italic.fea
+new file mode 100644
+index 0000000..a3a139c
+--- /dev/null
++++ b/sources/features/spacing/LibertinusSerif-Italic.fea
+@@ -0,0 +1,30 @@
++@SPACING_SHORT_F = [f.short];
++@SPACING_B = [b thorn uni1E03 uni1E05 uni1E07 uni0180];
++@SPACING_I_DIERESIS = [idieresis];
++@SPACING_I_GRAVE = [igrave];
++@SPACING_BRACKET = [bracketright];
++@SPACING_SHORT_FF = [f_f.short];
++@SPACING_OPEN = [parenleft bracketleft braceleft];
++@SPACING_F = [f f.short f_f f_f.short f_i f_l f_f_i f_f_l f_h f_f_h f_k f_f_k f_t f_j f_f_j];
++@SPACING_LONG_S = [longs longs_longs longs_t longs_i longs_l longs_h longs_longs_i longs_longs_l
++    longs_s];
++@SPACING_SHARP_S = [germandbls];
++@SPACING_G = [g gcircumflex gbreve gdotaccent uni0123 gcaron uni01F5];
++@SPACING_J = [j jcircumflex];
++@SPACING_CAP_Q = [Q];
++
++lookup spacing {
++    pos @SPACING_SHORT_F @SPACING_B 5;
++    pos @SPACING_SHORT_F @SPACING_I_DIERESIS 25;
++    pos @SPACING_SHORT_F @SPACING_I_GRAVE 35;
++    pos @SPACING_SHORT_F @SPACING_BRACKET 25;
++    pos @SPACING_SHORT_FF @SPACING_I_GRAVE 20;
++    pos @SPACING_SHORT_FF @SPACING_BRACKET 15;
++    pos @SPACING_OPEN @SPACING_F 60;
++    pos @SPACING_OPEN @SPACING_LONG_S 40;
++    pos @SPACING_OPEN @SPACING_SHARP_S 45;
++    pos @SPACING_G @SPACING_J 25;
++    pos @SPACING_CAP_Q @SPACING_J 40;
++} spacing;
++
++#include "languages.fea"
+diff --git a/sources/features/spacing/LibertinusSerif-Regular.fea b/sources/features/spacing/LibertinusSerif-Regular.fea
+new file mode 100644
+index 0000000..f60a6b0
+--- /dev/null
++++ b/sources/features/spacing/LibertinusSerif-Regular.fea
+@@ -0,0 +1,27 @@
++@SPACING_SHORT_F = [f.short];
++@SPACING_B = [b thorn uni1E03 uni1E05 uni1E07 uni0180];
++@SPACING_I_DIERESIS = [idieresis];
++@SPACING_I_GRAVE = [igrave];
++@SPACING_SHORT_FF = [f_f.short];
++@SPACING_PARENTHESIS = [parenright];
++@SPACING_BRACKET = [bracketright];
++@SPACING_Q = [q];
++@SPACING_J = [j jcircumflex];
++@SPACING_CAP_Q = [Q];
++@SPACING_CAP_J = [J Jcircumflex];
++
++lookup spacing {
++    pos @SPACING_SHORT_F @SPACING_B 20;
++    pos @SPACING_SHORT_F @SPACING_I_DIERESIS 25;
++    pos @SPACING_SHORT_F @SPACING_I_GRAVE 15;
++    pos @SPACING_SHORT_FF @SPACING_B 40;
++    pos @SPACING_SHORT_FF @SPACING_I_DIERESIS 45;
++    pos @SPACING_SHORT_FF @SPACING_I_GRAVE 35;
++    pos @SPACING_SHORT_FF @SPACING_PARENTHESIS 5;
++    pos @SPACING_SHORT_FF @SPACING_BRACKET 5;
++    pos @SPACING_Q @SPACING_J 45;
++    pos @SPACING_CAP_Q @SPACING_J 5;
++    pos @SPACING_CAP_Q @SPACING_CAP_J 60;
++} spacing;
++
++#include "languages.fea"
+diff --git a/sources/features/spacing/LibertinusSerif-Semibold.fea b/sources/features/spacing/LibertinusSerif-Semibold.fea
+new file mode 100644
+index 0000000..aafda77
+--- /dev/null
++++ b/sources/features/spacing/LibertinusSerif-Semibold.fea
+@@ -0,0 +1,31 @@
++@SPACING_SHORT_F = [f.short];
++@SPACING_B = [b thorn uni1E03 uni1E05 uni1E07 uni0180];
++@SPACING_I_DIERESIS = [idieresis];
++@SPACING_I_GRAVE = [igrave];
++@SPACING_PARENTHESIS = [parenright];
++@SPACING_BRACKET = [bracketright];
++@SPACING_SHORT_FF = [f_f.short];
++@SPACING_G = [g gcircumflex gbreve gdotaccent uni0123 gcaron uni01F5];
++@SPACING_J = [j jcircumflex];
++@SPACING_Q = [q];
++@SPACING_CAP_Q = [Q];
++@SPACING_CAP_J = [J Jcircumflex];
++
++lookup spacing {
++    pos @SPACING_SHORT_F @SPACING_B 40;
++    pos @SPACING_SHORT_F @SPACING_I_DIERESIS 45;
++    pos @SPACING_SHORT_F @SPACING_I_GRAVE 25;
++    pos @SPACING_SHORT_F @SPACING_PARENTHESIS 10;
++    pos @SPACING_SHORT_F @SPACING_BRACKET 35;
++    pos @SPACING_SHORT_FF @SPACING_B 45;
++    pos @SPACING_SHORT_FF @SPACING_I_DIERESIS 45;
++    pos @SPACING_SHORT_FF @SPACING_I_GRAVE 30;
++    pos @SPACING_SHORT_FF @SPACING_PARENTHESIS 15;
++    pos @SPACING_SHORT_FF @SPACING_BRACKET 35;
++    pos @SPACING_G @SPACING_J 15;
++    pos @SPACING_Q @SPACING_J 40;
++    pos @SPACING_CAP_Q @SPACING_J 20;
++    pos @SPACING_CAP_Q @SPACING_CAP_J 50;
++} spacing;
++
++#include "languages.fea"
+diff --git a/sources/features/spacing/LibertinusSerif-SemiboldItalic.fea b/sources/features/spacing/LibertinusSerif-SemiboldItalic.fea
+new file mode 100644
+index 0000000..8c9efc5
+--- /dev/null
++++ b/sources/features/spacing/LibertinusSerif-SemiboldItalic.fea
+@@ -0,0 +1,23 @@
++@SPACING_OPEN = [parenleft bracketleft braceleft];
++@SPACING_F = [f f.short f_f f_f.short f_i f_l f_f_i f_f_l f_h f_f_h f_k f_f_k f_t f_j f_f_j];
++@SPACING_LONG_S = [longs longs_longs longs_t longs_i longs_l longs_h longs_longs_i longs_longs_l
++    longs_s];
++@SPACING_SHARP_S = [germandbls];
++@SPACING_CLOSE = [parenright bracketright braceright];
++@SPACING_J = [j jcircumflex];
++@SPACING_G = [g gcircumflex gbreve gdotaccent uni0123 gcaron uni01F5];
++@SPACING_CAP_Q = [Q];
++
++lookup spacing {
++    pos @SPACING_OPEN @SPACING_F 50;
++    pos @SPACING_OPEN @SPACING_LONG_S 85;
++    pos @SPACING_OPEN @SPACING_SHARP_S 50;
++    pos @SPACING_CLOSE @SPACING_F 30;
++    pos @SPACING_CLOSE @SPACING_LONG_S 70;
++    pos @SPACING_CLOSE @SPACING_SHARP_S 30;
++    pos @SPACING_CLOSE @SPACING_J 25;
++    pos @SPACING_G @SPACING_J 45;
++    pos @SPACING_CAP_Q @SPACING_J 10;
++} spacing;
++
++#include "languages.fea"
+diff --git a/sources/features/spacing/languages.fea b/sources/features/spacing/languages.fea
+new file mode 100644
+index 0000000..ffe20b5
+--- /dev/null
++++ b/sources/features/spacing/languages.fea
+@@ -0,0 +1,16 @@
++# The kerning in the source files is there for these languages of the Latin script. A language that
++# is not in this list uses the default, so a new language here would lose the rest of the kerning.
++feature kern {
++    script DFLT;
++        language dflt;
++            lookup spacing;
++    script latn;
++        language dflt;
++            lookup spacing;
++        language AZE;
++            lookup spacing;
++        language CRT;
++            lookup spacing;
++        language TRK;
++            lookup spacing;
++} kern;
+diff --git a/tests/test_spacing.py b/tests/test_spacing.py
+new file mode 100644
+index 0000000..08b273e
+--- /dev/null
++++ b/tests/test_spacing.py
+@@ -0,0 +1,43 @@
++import unittest
++
++from fonts import ITALIC, STYLES, style
++
++
++class TouchingPairsTest(unittest.TestCase):
++    """Pairs of real words and names whose letters touched each other."""
++
++    def assert_room(self, styles, pairs, room):
++        for name in styles:
++            for pair in pairs:
++                with self.subTest(name, pair=pair):
++                    self.assertGreaterEqual(style(name).gap(pair), room)
++
++    def test_an_f_does_not_touch_a_tall_letter(self):
++        self.assert_room(STYLES, ("fb", "ffb", "fï", "ffï", "fì"), 8)
++
++    def test_an_f_does_not_touch_a_closing_bracket(self):
++        self.assert_room(STYLES, ("f)", "f]", "ff)", "ff]"), 18)
++
++    def test_a_letter_with_a_tail_does_not_touch_an_opening_bracket(self):
++        self.assert_room(ITALIC, [b + c for b in "([{" for c in ("f", "ff", "fi", "ß", "ſ", "j")], 15)
++
++    def test_a_letter_with_a_tail_does_not_touch_the_bracket_before_it(self):
++        self.assert_room(ITALIC, [b + c for b in ")]}" for c in ("f", "ff", "fi", "ß", "ſ", "j")], 15)
++
++    def test_a_tail_does_not_touch_the_tail_of_a_j(self):
++        self.assert_room(STYLES, ("gj", "ğj", "qj", "Qj", "QJ"), 0)
++
++    def test_the_pairs_keep_their_room_in_each_language(self):
++        for language in ("tr", "az", "crh", "de"):
++            with self.subTest(language):
++                self.assertGreater(style("BoldItalic").kerning("(f", language), 0)
++                self.assertLess(style("BoldItalic").kerning("AV", language), -100)
++
++    def test_the_letters_of_a_word_stay_together(self):
++        for name in STYLES:
++            with self.subTest(name):
++                self.assertLess(style(name).kerning("fb"), 50)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/build.py b/tools/build.py
+index e3219f3..fd4c7e8 100644
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -5,6 +5,7 @@ import ufoLib2
+ 
+ from fontTools import subset
+ from io import StringIO
++from pathlib import Path
+ from pcpp.preprocessor import Preprocessor
+ from sfdLib.parser import SFDParser, CATEGORIES_KEY, MATH_KEY
+ 
+@@ -27,8 +28,23 @@ class Font:
+             feafile = StringIO()
+             preprocessor.write(feafile)
+             feafile.write(font.features.text)
++            feafile.write(self._spacing(filename, features))
+             font.features.text = feafile.getvalue()
+ 
++    def _spacing(self, filename, features):
++        """Give the kerning for the pairs of this font that touch each other."""
++        name = Path(filename).stem.removesuffix("-normalized") + ".fea"
++        path = Path(features).parent / "spacing" / name
++        if not path.exists():
++            return ""
++
++        preprocessor = Preprocessor()
++        with open(path) as f:
++            preprocessor.parse(f)
++        spacing = StringIO()
++        preprocessor.write(spacing)
++        return "\n" + spacing.getvalue()
++
+     def _update_metadata(self):
+         font = self._font
+         info = font.info
+-- 
+2.43.0
+

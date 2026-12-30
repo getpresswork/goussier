@@ -1,0 +1,686 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: The Presswork Authors <presswork@localhost>
+Date: Wed, 30 Dec 2026 19:01:48 +0000
+Subject: [PATCH] Give the Serif Semibold Italic the kerning of the Bold Italic
+
+The Semibold Italic is the Bold Italic of an earlier version. It kept its
+247 single pairs when the other styles got kerning classes, and one of
+these pairs moved a closing bracket 399 units into the letter Q.
+
+Remove the single pairs, and add the classes of the Bold Italic for Latin,
+Greek, and small capitals. The letter forms are the same, so the values fit.
+---
+ .gitignore                                 |   2 +
+ CONTRIBUTING.md                            |   8 ++
+ FONTLOG.txt                                |   5 +
+ sources/LibertinusSerif-SemiboldItalic.sfd | 130 +++++++++++++--------
+ tests/fonts.py                             | 112 ++++++++++++++++++
+ tests/test_kerning.py                      |  31 +++++
+ 6 files changed, 242 insertions(+), 46 deletions(-)
+ create mode 100644 tests/fonts.py
+ create mode 100644 tests/test_kerning.py
+
+diff --git a/.gitignore b/.gitignore
+index 458fbe6..f29b651 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -10,3 +10,5 @@ sources/*(Autosaved).glyphs
+ sources/*_backups
+ sources/*.glyphs
+ sources/*.ufo
++build/
++__pycache__/
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 44d895f..c7832f3 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -19,6 +19,14 @@ After modifying the `.sfd` files, and before committing the changes, you can aut
+ 
+     fontship make normalize
+ 
++## Tests
++
++The tests measure the built fonts of the serif family.
++They need Python with `fonttools` and `uharfbuzz`.
++Build the fonts into one folder, and give the folder in the variable `FONTS`:
++
++    FONTS=static/OTF python3 -m unittest discover -s tests
++
+ [fontship]: https://github.com/theleagueof/fontship
+ [fontforge]: https://fontforge.org
+ [fea]: https://adobe-type-tools.github.io/afdko/OpenTypeFeatureFileSpecification.html
+diff --git a/FONTLOG.txt b/FONTLOG.txt
+index c931826..95fbe6c 100644
+--- a/FONTLOG.txt
++++ b/FONTLOG.txt
+@@ -45,6 +45,11 @@ https://github.com/alerque/libertinus
+ ChangeLog
+ ---------
+ 
++Changes after version 7.051
++- Serif Semibold Italic: use the kerning of the Bold Italic. The earlier pairs
++  did not cover most letters, and "Q)" had a value that put the bracket into
++  the letter.
++
+ 27 September 2024 (Caleb Maclennan) <Libertinus> Version 7.051
+ - Re-typeset multilingual sample pages
+ - Enable builds of autohinted static TTF variants via Fontship
+diff --git a/sources/LibertinusSerif-SemiboldItalic.sfd b/sources/LibertinusSerif-SemiboldItalic.sfd
+index a0e1779..4832166 100644
+--- a/sources/LibertinusSerif-SemiboldItalic.sfd
++++ b/sources/LibertinusSerif-SemiboldItalic.sfd
+@@ -42,12 +42,95 @@ OS2CapHeight: 645
+ OS2XHeight: 445
+ OS2FamilyClass: 261
+ OS2Vendor: 'QUE '
++Lookup: 258 0 0 "'kern' Smallcap kerning" { "'kern' Small Caps" [150,15,4] } ['kern' ('DFLT' <'dflt' > 'grek' <'dflt' > 'latn' <'AZE ' 'CRT ' 'TRK ' 'dflt' > ) ]
++Lookup: 258 0 0 "'kern' Greek kerning" { "'kern' Greek Kerning" [150,0,6] } ['kern' ('DFLT' <'dflt' > 'grek' <'dflt' > ) ]
+ Lookup: 258 0 0 "'kern' Horizontales Kerning in Cyrillic lookup 0" { "'kern' Horizontales Kerning in Cyrillic lookup 0"  } ['kern' ('cyrl' <'dflt' > ) ]
+-Lookup: 258 0 0 "'kern' Horizontales Kerning in Latin lookup 1" { "'kern' Horizontales Kerning in Latin lookup 1" [150,15,0] } ['kern' ('latn' <'dflt' > ) ]
++Lookup: 258 0 0 "'kern' Kerning" { "'kern' Latin kerning" [150,0,4] } ['kern' ('DFLT' <'dflt' > 'cyrl' <'dflt' > 'grek' <'dflt' > 'latn' <'AZE ' 'CRT ' 'TRK ' 'dflt' > ) ]
+ Lookup: 260 0 0 "'mark' Mark positioning" { "'mark' Right"  "'mark' Top Punkt"  "'mark' Komb OR"  "'mark' Above"  "'mark' Middle"  "'mark' Ogonek"  "'mark' Cedilla"  "'mark' Below"  } ['mark' ('DFLT' <'dflt' > 'cyrl' <'dflt' > 'grek' <'dflt' > 'hebr' <'dflt' > 'latn' <'AZE ' 'CRT ' 'TRK ' 'dflt' > ) ]
+ Lookup: 260 1 0 "markHebrewMarkpositioning" { "markHebrewMarkpositioning subtable"  } ['mark' ('hebr' <'dflt' > ) ]
+ MarkAttachClasses: 1
+ DEI: 91125
++KernClass2: 12 8 "'kern' Small Caps"
++ 92 a.sc agrave.sc aacute.sc acircumflex.sc atilde.sc adieresis.sc aring.sc abreve.sc aogonek.sc
++ 83 u.sc ugrave.sc uacute.sc ucircumflex.sc udieresis.sc uring.sc uhungarumlaut.sc f.sc
++ 9 k.sc x.sc
++ 42 v.sc w.sc y.sc yacute.sc ydieresis.sc t.sc
++ 89 d.sc o.sc q.sc q.sc.u ograve.sc oacute.sc ocircumflex.sc otilde.sc odieresis.sc oslash.sc
++ 4 l.sc
++ 61 A Agrave Aacute Acircumflex Atilde Adieresis.alt Aring Abreve
++ 15 V W Y Ydieresis
++ 3 K X
++ 4 p.sc
++ 79 hyphen.sc guillemotleft.sc guillemotright.sc guilsinglleft.sc guilsinglright.sc
++ 49 b.sc d.sc f.sc h.sc i.sc k.sc l.sc n.sc p.sc r.sc
++ 92 a.sc agrave.sc aacute.sc acircumflex.sc atilde.sc adieresis.sc aring.sc abreve.sc aogonek.sc
++ 78 u.sc ugrave.sc uacute.sc ucircumflex.sc udieresis.sc uring.sc uhungarumlaut.sc
++ 42 t.sc v.sc w.sc y.sc yacute.sc ydieresis.sc
++ 4 x.sc
++ 38 c.sc g.sc o.sc q.sc q.sc.u ccedilla.sc
++ 79 hyphen.sc guillemotleft.sc guillemotright.sc guilsinglleft.sc guilsinglright.sc
++ 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -50 {} 0 {} -15 {} -20 {} 0 {} 0 {} -35 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -35 {} 0 {} 0 {} 0 {} -50 {} 0 {} 0 {} 0 {} -25 {} -25 {} 0 {} 0 {} -10 {} 0 {} -10 {} -25 {} 0 {} 20 {} 0 {} 0 {} 0 {} 0 {} -25 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -35 {} -60 {} 0 {} -22 {} 0 {} 0 {} -20 {} -120 {} -20 {} 0 {} 0 {} -60 {} -50 {} 0 {} 0 {} 0 {} -25 {} -20 {} 0 {} -40 {} -40 {} 0 {} 0 {} -25 {} 0 {} 0 {} 0 {} 0 {} 20 {} 0 {} 0 {} -20 {} 0 {} -20 {} -40 {} 20 {} 0 {}
++KernClass2: 9 10 "'kern' Greek Kerning"
++ 9 Gamma Tau
++ 100 Upsilontonos Upsilon Upsilondieresis uni1F59 uni1F5B uni1F5D uni1F5F uni1FE8 uni1FE9 uni1FEA uni1FEB
++ 9 Kappa Chi
++ 102 Omicrontonos Theta Omicron Phi uni1E0A uni1E0C uni1E0E uni1E10 uni1E12 uni1E4C uni1E4E uni1E50 uni1E52
++ 16 gamma zeta kappa
++ 28 omicron rho phi omicrontonos
++ 135 Alphatonos Alpha uni0394 Lambda uni1E00 uni1F08 uni1F09 uni1F0A uni1F0B uni1F0C uni1F0D uni1F0E uni1F0F uni1FB8 uni1FB9 uni1FBA uni1FBB
++ 3 Rho
++ 3 Tau
++ 23 Upsilon Upsilondieresis
++ 8 gamma nu
++ 3 chi
++ 44 Alpha uni0394 Lambda uni1FB8 uni1FB9 uni1FBC
++ 47 alpha omicron sigma1 sigma phi omega omegatonos
++ 51 alphatonos rho omicrontonos uni1F71 uni1F73 uni1F79
++ 7 uni03BC
++ 30 uni0237 eta iota kappa upsilon
++ 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 30 {} 30 {} -24 {} -23 {} -35 {} -40 {} -20 {} 0 {} -20 {} 0 {} 20 {} 0 {} -17 {} -16 {} -60 {} -50 {} -30 {} -20 {} -30 {} 0 {} 20 {} 20 {} -16 {} -14 {} 0 {} -51 {} -31 {} 0 {} -60 {} 0 {} 0 {} 0 {} 0 {} 0 {} -8 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -20 {} -10 {} 0 {} 0 {} 0 {} -49 {} -40 {} -20 {} 0 {} -20 {} 0 {} 0 {} 0 {} -5 {} 0 {} -60 {} -60 {} -60 {} -40 {} 20 {} -27 {} -16 {} 0 {} -44 {} 0 {} 20 {} 0 {} 0 {} 0 {} -60 {} -30 {} -20 {} 0 {} 0 {}
++KernClass2: 21 21 "'kern' Latin kerning"
++ 11 f longs f_f
++ 16 T uni0162 Tcaron
++ 59 question Y Yacute Ycircumflex Ydieresis Ygrave seven.fitted
++ 39 V W Wcircumflex Wgrave Wacute Wdieresis
++ 17 K X uni0136 K.alt
++ 119 at D O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Dcaron Dcroat Omacron Obreve Ohungarumlaut Odieresis.alt Q.u
++ 100 r v w y Thorn yacute ydieresis racute uni0157 rcaron wcircumflex ycircumflex wgrave wacute wdieresis
++ 72 g k x gcircumflex gbreve gdotaccent uni0123 uni0137 kgreenlandic c_k f_k
++ 21 b agrave egrave thorn
++ 77 e o p eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis
++ 16 L Lacute uni013B
++ 87 A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Adieresis.alt
++ 131 comma period underscore endash uni2001 uni2002 uni2003 uni2004 uni2005 uni2006 uni2007 uni2008 quotesinglbase quotedblbase ellipsis
++ 143 uni2080 uni2081 uni2082 uni2083 uni2084 uni2085 uni2086 uni2087 uni2088 uni2089 uni208A uni208B uni208C uni2090 uni2091 uni2092 uni2093 uni2094
++ 135 hyphen asciitilde guillemotleft guillemotright uni2010 uni2011 figuredash endash emdash uni2015 guilsinglleft guilsinglright hyphen.cap
++ 31 parenleft bracketleft braceleft
++ 91 U Ugrave Uacute Ucircumflex Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek Udieresis.alt
++ 152 H I N Igrave Iacute Icircumflex Idieresis Ntilde Hcircumflex Hbar Imacron Ibreve Iogonek Idotaccent IJ Jcircumflex Nacute uni0145 Ncaron Eng IJacute I_J
++ 3 F P
++ 99 quotedbl quotesingle asterisk quoteleft quoteright quotereversed quotedblleft quotedblright uni201F
++ 16 T uni0162 Tcaron
++ 18 Y Yacute Ydieresis
++ 39 V W Wcircumflex Wgrave Wacute Wdieresis
++ 222 C G O Q Ccedilla Ograve Oacute Ocircumflex Otilde Oslash Cacute Ccircumflex Cdotaccent Ccaron Gcircumflex Gbreve Gdotaccent uni0122 Omacron Obreve Ohungarumlaut OE Odieresis.alt zero.fitted six.fitted Q.u zero.slash.fitted
++ 58 v w y yacute ydieresis wcircumflex wgrave wacute wdieresis
++ 1 x
++ 99 quotedbl quotesingle asterisk quoteleft quoteright quotereversed quotedblleft quotedblright uni201F
++ 90 A Agrave Aacute Acircumflex Atilde Adieresis Aring AE Amacron Abreve Aogonek Adieresis.alt
++ 66 comma period quotesinglbase onedotenleader twodotenleader ellipsis
++ 37 c d e o q ccedilla eogonek oe c_k c_h
++ 62 a g s aacute ae eacute oacute oslash aogonek cacute edotaccent
++ 18 m n p r z dotlessi
++ 44 parenright bracketright braceright backslash
++ 27 J j Jcircumflex jcircumflex
++ 178 plus hyphen less equal greater asciitilde guillemotleft uni00AD periodcentered guillemotright divide uni2010 uni2011 figuredash endash emdash uni2015 guilsinglleft guilsinglright
++ 57 exclam question exclamdbl uni203D uni2047 uni2048 uni2049
++ 72 b h k l thorn hcircumflex hbar uni0137 lacute uni013C lcaron ldot lslash
++ 91 U Ugrave Uacute Ucircumflex Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek Udieresis.alt
++ 153 degree uni00B2 uni00B3 uni00B9 uni2070 uni2071 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079 uni207A uni207B uni207C uni207D uni207E uni207F q.superior
++ 1 u
++ 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 98 {} 98 {} 98 {} 24 {} 0 {} 0 {} 73 {} 0 {} 0 {} 0 {} 0 {} 0 {} 76 {} 80 {} 0 {} 80 {} 40 {} 0 {} 88 {} 0 {} 0 {} 55 {} 24 {} 24 {} -5 {} -49 {} -34 {} 0 {} -49 {} -63 {} -63 {} -49 {} -20 {} 0 {} 0 {} -59 {} 10 {} 0 {} 37 {} 0 {} -39 {} 0 {} 24 {} 24 {} 24 {} -37 {} -44 {} -24 {} 0 {} -61 {} -44 {} -71 {} -60 {} -40 {} 0 {} 0 {} -49 {} 0 {} 0 {} 24 {} 0 {} -39 {} 0 {} 24 {} 24 {} 24 {} -34 {} -49 {} -24 {} 0 {} -112 {} -88 {} -70 {} -60 {} -40 {} 0 {} 0 {} -49 {} 0 {} 0 {} 24 {} 0 {} -24 {} 0 {} 0 {} 24 {} 24 {} -24 {} -54 {} 0 {} 0 {} 0 {} 0 {} -20 {} -15 {} 0 {} 0 {} 0 {} -24 {} 0 {} 0 {} 24 {} 0 {} 0 {} 0 {} -5 {} -34 {} 37 {} 0 {} 10 {} 10 {} 0 {} -29 {} -29 {} 0 {} 0 {} 0 {} -10 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -39 {} -12 {} -24 {} 10 {} 15 {} 10 {} 0 {} -49 {} -59 {} -8 {} 0 {} 0 {} -17 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -12 {} -24 {} 0 {} 0 {} 10 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -29 {} -37 {} -44 {} 0 {} 0 {} 0 {} -20 {} -20 {} -20 {} 10 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -49 {} -54 {} -54 {} 0 {} -7 {} -7 {} -24 {} -40 {} -10 {} 7 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -49 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -63 {} -73 {} -112 {} -34 {} -100 {} 0 {} -73 {} 0 {} 0 {} -12 {} -12 {} -50 {} -12 {} 0 {} -37 {} 0 {} 0 {} 0 {} 0 {} -34 {} 0 {} -61 {} -73 {} -73 {} -10 {} 0 {} 0 {} -122 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -73 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -49 {} -49 {} -49 {} 0 {} 0 {} 0 {} 0 {} -37 {} 0 {} 0 {} 0 {} 0 {} -10 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -10 {} -17 {} 0 {} 0 {} -24 {} 0 {} -17 {} -12 {} 0 {} 0 {} 73 {} -37 {} 0 {} 12 {} 12 {} 0 {} 0 {} 0 {} 37 {} 24 {} 24 {} 0 {} 0 {} 0 {} 0 {} -59 {} -24 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 24 {} 0 {} 0 {} 0 {} 37 {} 24 {} 24 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 24 {} 0 {} 0 {} 0 {} 0 {} 0 {} 24 {} 0 {} 0 {} 0 {} 24 {} -59 {} -24 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 10 {} 12 {} 49 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} -49 {} -49 {} -24 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {} 0 {}
+ LangName: 1033 "" "" "Italic" "" "" "" "" "" "Caleb Maclennan" "Philipp H. Poll, Khaled Hosny" "" "https://github.com/alerque/libertinus" "" "This Font Software is licensed under the SIL Open Font License, Version 1.1" "https://scripts.sil.org/OFL" "" "Libertinus Serif" "Semibold Italic"
+ Encoding: UnicodeFull
+ UnicodeInterp: none
+@@ -217,7 +300,6 @@ Width: 250
+ GlyphClass: 2
+ Flags: MW
+ LayerCount: 2
+-Kerns2: 42 -44 "'kern' Horizontales Kerning in Latin lookup 1" 52 -66 "'kern' Horizontales Kerning in Latin lookup 1" 54 -62 "'kern' Horizontales Kerning in Latin lookup 1" 55 -62 "'kern' Horizontales Kerning in Latin lookup 1" 56 -9 "'kern' Horizontales Kerning in Latin lookup 1" 57 -36 "'kern' Horizontales Kerning in Latin lookup 1" 66 11 "'kern' Horizontales Kerning in Latin lookup 1" 86 -7 "'kern' Horizontales Kerning in Latin lookup 1" 87 -7 "'kern' Horizontales Kerning in Latin lookup 1" 89 -7 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: exclam
+@@ -609,7 +691,6 @@ SplineSet
+  406 276 406 275 406 273 c 0
+  403 260 373 233 350 233 c 2
+ EndSplineSet
+-Kerns2: 86 -11 "'kern' Horizontales Kerning in Latin lookup 1" 89 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: period
+@@ -626,7 +707,6 @@ SplineSet
+  95.8271484375 -10.7001953125 73.25 10.5927734375 73.25 37.9853515625 c 0
+  73.25 87.09765625 112.83984375 108.0703125 139.697265625 108.0703125 c 0
+ EndSplineSet
+-Kerns2: 1470 -44 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: slash
+@@ -669,7 +749,6 @@ SplineSet
+  402 512 393 542 379 557 c 0
+  370 567 359 572 346 572 c 0
+ EndSplineSet
+-Kerns2: 12 -4 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: one
+@@ -884,7 +963,6 @@ SplineSet
+  213 146 347 354 448 521 c 1
+  257 521 l 2
+ EndSplineSet
+-Kerns2: 12 -44 "'kern' Horizontales Kerning in Latin lookup 1" 14 -44 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: eight
+@@ -1162,7 +1240,6 @@ SplineSet
+  513.5 658 520.8 648 525 627 c 2
+  633 91 l 2
+ EndSplineSet
+-Kerns2: 35 -33 "'kern' Horizontales Kerning in Latin lookup 1" 39 -33 "'kern' Horizontales Kerning in Latin lookup 1" 47 -33 "'kern' Horizontales Kerning in Latin lookup 1" 49 -33 "'kern' Horizontales Kerning in Latin lookup 1" 52 -56 "'kern' Horizontales Kerning in Latin lookup 1" 53 -22 "'kern' Horizontales Kerning in Latin lookup 1" 54 -89 "'kern' Horizontales Kerning in Latin lookup 1" 55 -76 "'kern' Horizontales Kerning in Latin lookup 1" 57 -44 "'kern' Horizontales Kerning in Latin lookup 1" 67 -11 "'kern' Horizontales Kerning in Latin lookup 1" 68 -11 "'kern' Horizontales Kerning in Latin lookup 1" 69 -11 "'kern' Horizontales Kerning in Latin lookup 1" 79 -11 "'kern' Horizontales Kerning in Latin lookup 1" 84 -11 "'kern' Horizontales Kerning in Latin lookup 1" 86 -33 "'kern' Horizontales Kerning in Latin lookup 1" 87 -22 "'kern' Horizontales Kerning in Latin lookup 1" 89 -22 "'kern' Horizontales Kerning in Latin lookup 1" 1820 -33 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: B
+@@ -1238,7 +1315,6 @@ SplineSet
+  628 129 l 1
+  547 39 455 -10 354 -10 c 0
+ EndSplineSet
+-Kerns2: 13 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: D
+@@ -1281,7 +1357,6 @@ SplineSet
+  664 63 467 0 324 0 c 2
+  23 0 l 1
+ EndSplineSet
+-Kerns2: 14 -22 "'kern' Horizontales Kerning in Latin lookup 1" 56 -13 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: E
+@@ -1395,7 +1470,6 @@ SplineSet
+  271 323 l 1
+  227 77 l 2
+ EndSplineSet
+-Kerns2: 65 -31 "'kern' Horizontales Kerning in Latin lookup 1" 69 -31 "'kern' Horizontales Kerning in Latin lookup 1" 79 -31 "'kern' Horizontales Kerning in Latin lookup 1" 82 -18 "'kern' Horizontales Kerning in Latin lookup 1" 116 -31 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: G
+@@ -1664,7 +1738,6 @@ SplineSet
+  322 368 331 371 348 385 c 2
+  578 574 l 2
+ EndSplineSet
+-Kerns2: 47 -33 "'kern' Horizontales Kerning in Latin lookup 1" 65 -11 "'kern' Horizontales Kerning in Latin lookup 1" 69 -22 "'kern' Horizontales Kerning in Latin lookup 1" 79 -22 "'kern' Horizontales Kerning in Latin lookup 1" 86 -33 "'kern' Horizontales Kerning in Latin lookup 1" 89 -33 "'kern' Horizontales Kerning in Latin lookup 1" 163 -16 "'kern' Horizontales Kerning in Latin lookup 1" 181 -22 "'kern' Horizontales Kerning in Latin lookup 1" 187 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: L
+@@ -1864,7 +1937,6 @@ SplineSet
+  650 658 773 555 773 391 c 0
+  773 193 619 -12 375 -12 c 0
+ EndSplineSet
+-Kerns2: 14 -22 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: P
+@@ -1911,7 +1983,6 @@ SplineSet
+  48 33 l 2
+  86 33 103 45 108 77 c 2
+ EndSplineSet
+-Kerns2: 14 -44 "'kern' Horizontales Kerning in Latin lookup 1" 65 -18 "'kern' Horizontales Kerning in Latin lookup 1" 69 -18 "'kern' Horizontales Kerning in Latin lookup 1" 79 -18 "'kern' Horizontales Kerning in Latin lookup 1" 181 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: Q
+@@ -1949,7 +2020,6 @@ SplineSet
+  112 -153 l 1
+  118.3 -144.7 125.6 -137.1 133.7 -130 c 0
+ EndSplineSet
+-Kerns2: 10 -399 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: R
+@@ -2002,7 +2072,6 @@ SplineSet
+  157 647 288 654 400 654 c 0
+  515 654 617 604 595 482 c 0
+ EndSplineSet
+-Kerns2: 79 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: S
+@@ -2037,7 +2106,6 @@ SplineSet
+  146 605 252 658 334 658 c 0
+  424 658 426 639 477 631 c 1
+ EndSplineSet
+-Kerns2: 84 -13 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: T
+@@ -2084,7 +2152,6 @@ SplineSet
+  181 669 l 1
+  180 663 177 646 197 646 c 2
+ EndSplineSet
+-Kerns2: 0 -33 "'kern' Horizontales Kerning in Latin lookup 1" 13 -44 "'kern' Horizontales Kerning in Latin lookup 1" 14 -44 "'kern' Horizontales Kerning in Latin lookup 1" 33 -44 "'kern' Horizontales Kerning in Latin lookup 1" 52 18 "'kern' Horizontales Kerning in Latin lookup 1" 54 44 "'kern' Horizontales Kerning in Latin lookup 1" 56 44 "'kern' Horizontales Kerning in Latin lookup 1" 57 44 "'kern' Horizontales Kerning in Latin lookup 1" 65 -56 "'kern' Horizontales Kerning in Latin lookup 1" 67 -66 "'kern' Horizontales Kerning in Latin lookup 1" 69 -56 "'kern' Horizontales Kerning in Latin lookup 1" 77 -66 "'kern' Horizontales Kerning in Latin lookup 1" 78 -66 "'kern' Horizontales Kerning in Latin lookup 1" 79 -56 "'kern' Horizontales Kerning in Latin lookup 1" 82 -56 "'kern' Horizontales Kerning in Latin lookup 1" 83 -56 "'kern' Horizontales Kerning in Latin lookup 1" 85 -44 "'kern' Horizontales Kerning in Latin lookup 1" 86 -56 "'kern' Horizontales Kerning in Latin lookup 1" 87 -56 "'kern' Horizontales Kerning in Latin lookup 1" 89 -56 "'kern' Horizontales Kerning in Latin lookup 1" 90 -53 "'kern' Horizontales Kerning in Latin lookup 1" 116 -69 "'kern' Horizontales Kerning in Latin lookup 1" 163 -36 "'kern' Horizontales Kerning in Latin lookup 1" 181 -44 "'kern' Horizontales Kerning in Latin lookup 1" 187 -44 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: U
+@@ -2137,7 +2204,6 @@ SplineSet
+  526 36 568 168 587 276 c 2
+  638 569 l 2
+ EndSplineSet
+-Kerns2: 14 -22 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: V
+@@ -2185,7 +2251,6 @@ SplineSet
+  570.9 576.4 575.3 586.9 575.3 594.5 c 0
+  575.3 609.1 558.8 613 518 613 c 0
+ EndSplineSet
+-Kerns2: 0 -36 "'kern' Horizontales Kerning in Latin lookup 1" 13 -56 "'kern' Horizontales Kerning in Latin lookup 1" 14 -66 "'kern' Horizontales Kerning in Latin lookup 1" 33 -89 "'kern' Horizontales Kerning in Latin lookup 1" 65 -58 "'kern' Horizontales Kerning in Latin lookup 1" 69 -44 "'kern' Horizontales Kerning in Latin lookup 1" 73 -22 "'kern' Horizontales Kerning in Latin lookup 1" 79 -44 "'kern' Horizontales Kerning in Latin lookup 1" 116 -33 "'kern' Horizontales Kerning in Latin lookup 1" 163 -33 "'kern' Horizontales Kerning in Latin lookup 1" 181 -33 "'kern' Horizontales Kerning in Latin lookup 1" 187 -33 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: W
+@@ -2256,7 +2321,6 @@ SplineSet
+  359 33 l 2
+  345 4 321 -12 297 -12 c 0
+ EndSplineSet
+-Kerns2: 0 -36 "'kern' Horizontales Kerning in Latin lookup 1" 13 -44 "'kern' Horizontales Kerning in Latin lookup 1" 14 -66 "'kern' Horizontales Kerning in Latin lookup 1" 33 -76 "'kern' Horizontales Kerning in Latin lookup 1" 65 -44 "'kern' Horizontales Kerning in Latin lookup 1" 69 -36 "'kern' Horizontales Kerning in Latin lookup 1" 73 -22 "'kern' Horizontales Kerning in Latin lookup 1" 79 -36 "'kern' Horizontales Kerning in Latin lookup 1" 82 -44 "'kern' Horizontales Kerning in Latin lookup 1" 89 -33 "'kern' Horizontales Kerning in Latin lookup 1" 116 -44 "'kern' Horizontales Kerning in Latin lookup 1" 163 -44 "'kern' Horizontales Kerning in Latin lookup 1" 181 -44 "'kern' Horizontales Kerning in Latin lookup 1" 187 -44 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: X
+@@ -2326,7 +2390,6 @@ SplineSet
+  193 605 158 613 142 613 c 0
+  135 613 131 615 132 620 c 2
+ EndSplineSet
+-Kerns2: 13 -44 "'kern' Horizontales Kerning in Latin lookup 1" 69 -18 "'kern' Horizontales Kerning in Latin lookup 1" 79 -9 "'kern' Horizontales Kerning in Latin lookup 1" 89 -33 "'kern' Horizontales Kerning in Latin lookup 1" 116 -4 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: Y
+@@ -2382,7 +2445,6 @@ SplineSet
+  198 33 l 2
+  237 33 252 44 257 72 c 2
+ EndSplineSet
+-Kerns2: 0 -27 "'kern' Horizontales Kerning in Latin lookup 1" 13 -44 "'kern' Horizontales Kerning in Latin lookup 1" 14 -44 "'kern' Horizontales Kerning in Latin lookup 1" 65 -44 "'kern' Horizontales Kerning in Latin lookup 1" 67 -44 "'kern' Horizontales Kerning in Latin lookup 1" 68 -22 "'kern' Horizontales Kerning in Latin lookup 1" 69 -44 "'kern' Horizontales Kerning in Latin lookup 1" 71 -22 "'kern' Horizontales Kerning in Latin lookup 1" 73 -22 "'kern' Horizontales Kerning in Latin lookup 1" 74 -22 "'kern' Horizontales Kerning in Latin lookup 1" 77 -44 "'kern' Horizontales Kerning in Latin lookup 1" 78 -44 "'kern' Horizontales Kerning in Latin lookup 1" 79 -44 "'kern' Horizontales Kerning in Latin lookup 1" 80 -22 "'kern' Horizontales Kerning in Latin lookup 1" 81 -22 "'kern' Horizontales Kerning in Latin lookup 1" 82 -44 "'kern' Horizontales Kerning in Latin lookup 1" 83 -22 "'kern' Horizontales Kerning in Latin lookup 1" 116 -44 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: Z
+@@ -2573,7 +2635,6 @@ SplineSet
+  486 12 454 -10 402 -10 c 0
+  351 -10 340 21 340 39 c 0
+ EndSplineSet
+-Kerns2: 116 -13 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: b
+@@ -2613,7 +2674,6 @@ SplineSet
+  342 698 345 695 345 688 c 1
+  345 688 335.2 647.5 320 583 c 2
+ EndSplineSet
+-Kerns2: 12 -4 "'kern' Horizontales Kerning in Latin lookup 1" 14 -22 "'kern' Horizontales Kerning in Latin lookup 1" 67 11 "'kern' Horizontales Kerning in Latin lookup 1" 69 11 "'kern' Horizontales Kerning in Latin lookup 1" 79 11 "'kern' Horizontales Kerning in Latin lookup 1" 116 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: c
+@@ -2719,7 +2779,6 @@ SplineSet
+  79 278 175 444 358 444 c 0
+  454 444 475 405 475 369 c 0
+ EndSplineSet
+-Kerns2: 12 -4 "'kern' Horizontales Kerning in Latin lookup 1" 14 -4 "'kern' Horizontales Kerning in Latin lookup 1" 52 -68 "'kern' Horizontales Kerning in Latin lookup 1" 67 12 "'kern' Horizontales Kerning in Latin lookup 1" 68 12 "'kern' Horizontales Kerning in Latin lookup 1" 81 12 "'kern' Horizontales Kerning in Latin lookup 1" 84 -9 "'kern' Horizontales Kerning in Latin lookup 1" 86 -9 "'kern' Horizontales Kerning in Latin lookup 1" 87 -9 "'kern' Horizontales Kerning in Latin lookup 1" 88 -12 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: f
+@@ -2760,7 +2819,6 @@ SplineSet
+  130 149 147.9 251.8 154 280 c 2
+  177 387 l 1
+ EndSplineSet
+-Kerns2: 66 36 "'kern' Horizontales Kerning in Latin lookup 1" 68 -11 "'kern' Horizontales Kerning in Latin lookup 1" 69 -9 "'kern' Horizontales Kerning in Latin lookup 1" 70 -36 "'kern' Horizontales Kerning in Latin lookup 1" 72 11 "'kern' Horizontales Kerning in Latin lookup 1" 76 11 "'kern' Horizontales Kerning in Latin lookup 1" 79 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: g
+@@ -2808,7 +2866,6 @@ SplineSet
+  218 234 217 172 264 172 c 0
+  296.2 172 321 229 321 291 c 0
+ EndSplineSet
+-Kerns2: 65 -9 "'kern' Horizontales Kerning in Latin lookup 1" 69 -11 "'kern' Horizontales Kerning in Latin lookup 1" 79 -18 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: h
+@@ -2851,7 +2908,6 @@ SplineSet
+  88 -10 83.1 0.5 83.1 17.2 c 0
+  83.1 27 91.2 51.9 95.8 72 c 2
+ EndSplineSet
+-Kerns2: 89 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: i
+@@ -2927,7 +2983,6 @@ SplineSet
+  88 -10 83.1 0.5 83.1 17.2 c 0
+  83.1 27 91.2 51.9 95.8 72 c 2
+ EndSplineSet
+-Kerns2: 65 -4 "'kern' Horizontales Kerning in Latin lookup 1" 69 -13 "'kern' Horizontales Kerning in Latin lookup 1" 79 -37 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: l
+@@ -3012,7 +3067,6 @@ SplineSet
+  425 321 l 2
+  425.1 321.4 425.2 321.8 425.3 322.1 c 0
+ EndSplineSet
+-Kerns2: 84 -13 "'kern' Horizontales Kerning in Latin lookup 1" 116 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: n
+@@ -3056,7 +3110,6 @@ SplineSet
+  388 -10 377.1 13.3 377.1 46.2 c 0
+  377.1 69.3 382.5 97.1 389 125 c 2
+ EndSplineSet
+-Kerns2: 116 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: o
+@@ -3084,7 +3137,6 @@ SplineSet
+  517 121 383 -10 246 -10 c 0
+  103 -10 72 111 72 165 c 0
+ EndSplineSet
+-Kerns2: 14 -4 "'kern' Horizontales Kerning in Latin lookup 1" 52 -62 "'kern' Horizontales Kerning in Latin lookup 1" 67 11 "'kern' Horizontales Kerning in Latin lookup 1" 68 11 "'kern' Horizontales Kerning in Latin lookup 1" 81 11 "'kern' Horizontales Kerning in Latin lookup 1" 84 -9 "'kern' Horizontales Kerning in Latin lookup 1" 86 -9 "'kern' Horizontales Kerning in Latin lookup 1" 87 -9 "'kern' Horizontales Kerning in Latin lookup 1" 88 -11 "'kern' Horizontales Kerning in Latin lookup 1" 89 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: p
+@@ -3127,7 +3179,6 @@ SplineSet
+  -40 -228 -41 -207 -34 -201 c 1
+  26.7 -198 43.4 -192.3 62 -110 c 2
+ EndSplineSet
+-Kerns2: 12 -4 "'kern' Horizontales Kerning in Latin lookup 1" 14 -4 "'kern' Horizontales Kerning in Latin lookup 1" 69 11 "'kern' Horizontales Kerning in Latin lookup 1" 79 11 "'kern' Horizontales Kerning in Latin lookup 1" 181 11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: q
+@@ -3203,7 +3254,6 @@ SplineSet
+  291.5 393.8 283 359 274.3 320.2 c 2
+  266 285 l 1
+ EndSplineSet
+-Kerns2: 12 -27 "'kern' Horizontales Kerning in Latin lookup 1" 14 -27 "'kern' Horizontales Kerning in Latin lookup 1" 68 -4 "'kern' Horizontales Kerning in Latin lookup 1" 71 -11 "'kern' Horizontales Kerning in Latin lookup 1" 79 -2 "'kern' Horizontales Kerning in Latin lookup 1" 181 -7 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: s
+@@ -3274,7 +3324,6 @@ SplineSet
+  128.1 -10 113.3 12.7 113.3 47.1 c 0
+  113.3 67.7 117.8 95.4 123 118 c 2
+ EndSplineSet
+-Kerns2: 16 -11 "'kern' Horizontales Kerning in Latin lookup 1" 79 -11 "'kern' Horizontales Kerning in Latin lookup 1" 84 -7 "'kern' Horizontales Kerning in Latin lookup 1" 163 -4 "'kern' Horizontales Kerning in Latin lookup 1" 181 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: u
+@@ -3352,7 +3401,6 @@ SplineSet
+  285 444 291.5 399.2 297 344 c 2
+  318.3 131 l 1
+ EndSplineSet
+-Kerns2: 0 -9 "'kern' Horizontales Kerning in Latin lookup 1" 12 -40 "'kern' Horizontales Kerning in Latin lookup 1" 13 -11 "'kern' Horizontales Kerning in Latin lookup 1" 14 -40 "'kern' Horizontales Kerning in Latin lookup 1" 65 -4 "'kern' Horizontales Kerning in Latin lookup 1" 67 -9 "'kern' Horizontales Kerning in Latin lookup 1" 69 -9 "'kern' Horizontales Kerning in Latin lookup 1" 163 -4 "'kern' Horizontales Kerning in Latin lookup 1" 181 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: w
+@@ -3396,7 +3444,6 @@ SplineSet
+  164 362 140 339 127 319.5 c 1
+  112.7 328.7 106.7 336.3 102 350 c 1
+ EndSplineSet
+-Kerns2: 0 -9 "'kern' Horizontales Kerning in Latin lookup 1" 12 -40 "'kern' Horizontales Kerning in Latin lookup 1" 13 -11 "'kern' Horizontales Kerning in Latin lookup 1" 14 -40 "'kern' Horizontales Kerning in Latin lookup 1" 65 -7 "'kern' Horizontales Kerning in Latin lookup 1" 69 -7 "'kern' Horizontales Kerning in Latin lookup 1" 79 -7 "'kern' Horizontales Kerning in Latin lookup 1" 163 -4 "'kern' Horizontales Kerning in Latin lookup 1" 181 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: x
+@@ -3438,7 +3485,6 @@ SplineSet
+  206.8 123.6 239.2 167.5 258.7 202.5 c 1
+  240.7 255.3 201.7 340 201.7 340 c 2
+ EndSplineSet
+-Kerns2: 69 -11 "'kern' Horizontales Kerning in Latin lookup 1" 79 -11 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: y
+@@ -3474,7 +3520,6 @@ SplineSet
+  140 410 173 444 234 444 c 0
+  278 444 285.8 398.4 295 344 c 2
+ EndSplineSet
+-Kerns2: 12 -40 "'kern' Horizontales Kerning in Latin lookup 1" 13 -11 "'kern' Horizontales Kerning in Latin lookup 1" 14 -40 "'kern' Horizontales Kerning in Latin lookup 1" 65 -4 "'kern' Horizontales Kerning in Latin lookup 1" 67 -9 "'kern' Horizontales Kerning in Latin lookup 1" 69 -9 "'kern' Horizontales Kerning in Latin lookup 1" 79 -9 "'kern' Horizontales Kerning in Latin lookup 1" 163 -4 "'kern' Horizontales Kerning in Latin lookup 1" 181 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: z
+@@ -5579,7 +5624,6 @@ LayerCount: 2
+ Fore
+ Refer: 665 776 N 1 0 0 1 475 -5.7998 2
+ Refer: 65 97 N 1 0 0 1 0 0 2
+-Kerns2: 86 -2 "'kern' Horizontales Kerning in Latin lookup 1" 87 -2 "'kern' Horizontales Kerning in Latin lookup 1" 89 -2 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: aring
+@@ -5938,7 +5982,6 @@ LayerCount: 2
+ Fore
+ Refer: 665 776 N 1 0 0 1 459 -5.7998 2
+ Refer: 79 111 N 1 0 0 1 0 0 2
+-Kerns2: 65 -9 "'kern' Horizontales Kerning in Latin lookup 1" 67 11 "'kern' Horizontales Kerning in Latin lookup 1" 68 11 "'kern' Horizontales Kerning in Latin lookup 1" 86 -9 "'kern' Horizontales Kerning in Latin lookup 1" 87 -9 "'kern' Horizontales Kerning in Latin lookup 1" 89 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: divide
+@@ -9335,7 +9378,6 @@ SplineSet
+  -41 -241 -88 -216 -88 -195 c 0
+  -88 -170 -59 -154 -33 -154 c 0
+ EndSplineSet
+-Kerns2: 65 -44 "'kern' Horizontales Kerning in Latin lookup 1" 67 -44 "'kern' Horizontales Kerning in Latin lookup 1" 79 -44 "'kern' Horizontales Kerning in Latin lookup 1" 89 -44 "'kern' Horizontales Kerning in Latin lookup 1" 90 -44 "'kern' Horizontales Kerning in Latin lookup 1" 116 -33 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: uni0180
+@@ -36946,7 +36988,6 @@ SplineSet
+  284 562 283 558 282 553 c 0
+  276 523 253 501 216 501 c 0
+ EndSplineSet
+-Kerns2: 33 -44 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: quotedblright
+@@ -37013,7 +37054,6 @@ SplineSet
+  228 45 229 50 229 55 c 1
+  235 84 258 107 296 107 c 0
+ EndSplineSet
+-Kerns2: 52 -44 "'kern' Horizontales Kerning in Latin lookup 1" 54 -44 "'kern' Horizontales Kerning in Latin lookup 1" 55 -44 "'kern' Horizontales Kerning in Latin lookup 1" 57 -44 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: uni201F
+@@ -47194,7 +47234,6 @@ SplineSet
+  310 111 317 70 338 48 c 0
+  365 21 406 -1 445 -1 c 0
+ EndSplineSet
+-Kerns2: 0 -7 "'kern' Horizontales Kerning in Latin lookup 1"
+ EndChar
+ 
+ StartChar: uniE002
+@@ -51720,7 +51759,6 @@ SplineSet
+  375 434 l 1
+  388 434 l 1
+ EndSplineSet
+-Kerns2: 69 -9 "'kern' Horizontales Kerning in Latin lookup 1"
+ LCarets2: 1 269
+ EndChar
+ 
+diff --git a/tests/fonts.py b/tests/fonts.py
+new file mode 100644
+index 0000000..eb10639
+--- /dev/null
++++ b/tests/fonts.py
+@@ -0,0 +1,112 @@
++"""Measurements of the built fonts, for the tests.
++
++The variable FONTS names the folder with the fonts. The default is "build".
++"""
++
++import os
++from functools import cache
++from pathlib import Path
++
++import uharfbuzz
++from fontTools.pens.basePen import BasePen
++from fontTools.ttLib import TTFont
++
++FOLDER = Path(os.environ.get("FONTS", "build"))
++UPRIGHT = ("Regular", "Semibold", "Bold")
++ITALIC = ("Italic", "SemiboldItalic", "BoldItalic")
++STYLES = UPRIGHT + ITALIC
++STEP = 10
++
++
++class LinePen(BasePen):
++    """Collects an outline as straight lines, with eight lines for a curve."""
++
++    def __init__(self, glyphs):
++        super().__init__(glyphs)
++        self.lines = []
++
++    def _moveTo(self, point):
++        self.start = self.last = point
++
++    def _lineTo(self, point):
++        self.lines.append((self.last, point))
++        self.last = point
++
++    def _curveToOne(self, b, c, d):
++        a = self.last
++        for t in (step / 8 for step in range(1, 9)):
++            u = 1 - t
++            weights = (u**3, 3 * u * u * t, 3 * u * t * t, t**3)
++            self._lineTo(
++                tuple(sum(w * p[i] for w, p in zip(weights, (a, b, c, d))) for i in (0, 1))
++            )
++
++    def _closePath(self):
++        self._lineTo(self.start)
++
++
++class Style:
++    """One style of the family, for example "BoldItalic"."""
++
++    def __init__(self, name):
++        path = FOLDER / f"LibertinusSerif-{name}.otf"
++        self.font = TTFont(path)
++        self.glyphs = self.font.getGlyphSet()
++        self.names = self.font.getGlyphOrder()
++        self.characters = self.font.getBestCmap()
++        self.shaper = uharfbuzz.Font(uharfbuzz.Face(path.read_bytes()))
++
++    def shape(self, text, language=None):
++        """Give the name, the advance and the own width of each glyph of the text."""
++        buffer = uharfbuzz.Buffer()
++        buffer.add_str(text)
++        buffer.guess_segment_properties()
++        if language:
++            buffer.language = language
++        uharfbuzz.shape(self.shaper, buffer)
++        names = [self.names[glyph.codepoint] for glyph in buffer.glyph_infos]
++        return [
++            (name, place.x_advance, self.font["hmtx"][name][0])
++            for name, place in zip(names, buffer.glyph_positions)
++        ]
++
++    def kerning(self, pair, language=None):
++        """Give the change of the distance between the two characters of a pair."""
++        _, advance, width = self.shape(pair, language)[0]
++        return advance - width
++
++    @cache
++    def rows(self, name):
++        """Give the left and the right end of the ink of a glyph at each height."""
++        pen = LinePen(self.glyphs)
++        self.glyphs[name].draw(pen)
++        rows = {}
++        for (x1, y1), (x2, y2) in pen.lines:
++            low, high = sorted((y1, y2))
++            for row in range(int(low // STEP), int(high // STEP) + 1):
++                height = row * STEP + STEP / 2
++                if low <= height < high:
++                    x = x1 + (height - y1) * (x2 - x1) / (y2 - y1)
++                    left, right = rows.get(row, (x, x))
++                    rows[row] = (min(left, x), max(right, x))
++        return rows
++
++    def gap(self, pair):
++        """Give the smallest distance between the ink of the two glyphs of a pair.
++
++        The value is negative if the glyphs overlap, and None if no height has ink of both.
++        """
++        shaped = self.shape(pair)
++        if len(shaped) != 2:
++            return None
++        (first, advance, _), (second, _, _) = shaped
++        left, right = self.rows(first), self.rows(second)
++        return min(
++            (advance + right[row][0] - left[row][1] for row in left if row in right),
++            default=None,
++        )
++
++
++@cache
++def style(name):
++    return Style(name)
+diff --git a/tests/test_kerning.py b/tests/test_kerning.py
+new file mode 100644
+index 0000000..d358410
+--- /dev/null
++++ b/tests/test_kerning.py
+@@ -0,0 +1,31 @@
++import unittest
++
++from fonts import style
++
++PAIRS = ("AV", "AY", "AT", "To", "Te", "Va", "We", "Yo", "P.", "r,", "V.", "Y,", "A”", "“A", "L’", "Q)")
++
++
++class SemiboldItalicTest(unittest.TestCase):
++    """The Semibold Italic is the Bold Italic of an earlier version, with the same letter forms."""
++
++    def test_the_kerning_is_the_kerning_of_the_bold_italic(self):
++        semibold, bold = style("SemiboldItalic"), style("BoldItalic")
++
++        self.assertEqual(
++            {pair: semibold.kerning(pair) for pair in PAIRS},
++            {pair: bold.kerning(pair) for pair in PAIRS},
++        )
++
++    def test_the_kerning_is_there_for_each_language(self):
++        semibold = style("SemiboldItalic")
++
++        for language in ("en", "tr", "az", "crh"):
++            with self.subTest(language):
++                self.assertLess(semibold.kerning("AV", language), -100)
++
++    def test_a_closing_bracket_does_not_overlap_a_q(self):
++        self.assertGreater(style("SemiboldItalic").gap("Q)"), 50)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+

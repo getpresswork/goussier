@@ -1,0 +1,125 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: The Presswork Authors <presswork@localhost>
+Date: Wed, 30 Dec 2026 19:03:58 +0000
+Subject: [PATCH] Put the closing square bracket of the Serif Semibold in its
+ place
+
+In the Semibold and the Semibold Italic, the bracket stood 40 units too
+far to the left. It touched a V or a T before it, and had 129 units of
+room after it, where the opening bracket has 88.
+
+Move the outline. The width stays the same, so no line gets longer.
+---
+ FONTLOG.txt                                |  3 +++
+ sources/LibertinusSerif-Semibold.sfd       | 18 ++++++++--------
+ sources/LibertinusSerif-SemiboldItalic.sfd | 18 ++++++++--------
+ tests/test_brackets.py                     | 25 ++++++++++++++++++++++
+ 4 files changed, 46 insertions(+), 18 deletions(-)
+ create mode 100644 tests/test_brackets.py
+
+diff --git a/FONTLOG.txt b/FONTLOG.txt
+index 95fbe6c..f65379f 100644
+--- a/FONTLOG.txt
++++ b/FONTLOG.txt
+@@ -49,6 +49,9 @@ Changes after version 7.051
+ - Serif Semibold Italic: use the kerning of the Bold Italic. The earlier pairs
+   did not cover most letters, and "Q)" had a value that put the bracket into
+   the letter.
++- Serif Semibold and Semibold Italic: move the closing square bracket to the
++  middle of its width. It touched the letter before it and had a hole after
++  it.
+ 
+ 27 September 2024 (Caleb Maclennan) <Libertinus> Version 7.051
+ - Re-typeset multilingual sample pages
+diff --git a/sources/LibertinusSerif-Semibold.sfd b/sources/LibertinusSerif-Semibold.sfd
+index 91196ab..590258c 100644
+--- a/sources/LibertinusSerif-Semibold.sfd
++++ b/sources/LibertinusSerif-Semibold.sfd
+@@ -6212,15 +6212,15 @@ Flags: MW
+ LayerCount: 2
+ Fore
+ SplineSet
+--9 -200 m 1
+- -9 -149 l 1
+- 136 -149 l 1
+- 136 636 l 1
+- -9 636 l 1
+- -9 687 l 1
+- 246 687 l 1
+- 246 -200 l 1
+- -9 -200 l 1
++32 -200 m 1
++ 32 -149 l 1
++ 177 -149 l 1
++ 177 636 l 1
++ 32 636 l 1
++ 32 687 l 1
++ 287 687 l 1
++ 287 -200 l 1
++ 32 -200 l 1
+ EndSplineSet
+ EndChar
+ 
+diff --git a/sources/LibertinusSerif-SemiboldItalic.sfd b/sources/LibertinusSerif-SemiboldItalic.sfd
+index 4832166..f875a0b 100644
+--- a/sources/LibertinusSerif-SemiboldItalic.sfd
++++ b/sources/LibertinusSerif-SemiboldItalic.sfd
+@@ -2528,15 +2528,15 @@ Flags: MW
+ LayerCount: 2
+ Fore
+ SplineSet
+--9 -200 m 1
+- 1 -149 l 1
+- 146 -149 l 1
+- 306 636 l 1
+- 161 636 l 1
+- 171 687 l 1
+- 427 687 l 1
+- 247 -200 l 1
+- -9 -200 l 1
++31 -200 m 1
++ 41 -149 l 1
++ 186 -149 l 1
++ 346 636 l 1
++ 201 636 l 1
++ 211 687 l 1
++ 467 687 l 1
++ 287 -200 l 1
++ 31 -200 l 1
+ EndSplineSet
+ EndChar
+ 
+diff --git a/tests/test_brackets.py b/tests/test_brackets.py
+new file mode 100644
+index 0000000..5bb06f2
+--- /dev/null
++++ b/tests/test_brackets.py
+@@ -0,0 +1,25 @@
++import unittest
++
++from fonts import STYLES, style
++
++
++class SquareBracketTest(unittest.TestCase):
++    def test_a_closing_bracket_has_the_room_of_the_opening_bracket(self):
++        for name in ("Regular", "Semibold", "Bold"):
++            with self.subTest(name):
++                rows = {c: style(name).rows(style(name).characters[ord(c)]) for c in "[]"}
++                width = style(name).shape("]")[0][2]
++                before = min(left for left, _ in rows["]"].values())
++                after = width - max(right for _, right in rows["["].values())
++
++                self.assertAlmostEqual(before, after, delta=25)
++
++    def test_a_closing_bracket_does_not_touch_a_letter(self):
++        for name in STYLES:
++            for letter in "ABDEHIKMNTUVWXYZdhkl":
++                with self.subTest(name, letter=letter):
++                    self.assertGreater(style(name).gap(letter + "]"), 30)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+
