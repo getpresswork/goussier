@@ -36,7 +36,7 @@ STYLES = {
 # Latin letters, punctuation, and signs. The browser gets the other part only for other letters.
 LATIN = [(0x20, 0x7E), (0xA0, 0x17F), (0x2010, 0x2044), (0x20AC, 0x20AC), (0x2116, 0x2122)]
 
-COPIES = ("site.js", "plate.webp", "plate-small.webp", "line.webp", "preview.png")
+COPIES = ("site.js", "plate.webp", "plate-small.webp", "preview.png")
 
 
 class Comparison(HTMLParser):
@@ -168,7 +168,7 @@ def take_libertinus(folder):
     points = set(map(ord, re.sub(r"\s", " ", page.text)))
     target = SITE / "libertinus"
     target.mkdir(exist_ok=True)
-    for style in ("Regular", "Italic", "SemiboldItalic", "Bold", "BoldItalic"):
+    for style in ("Italic", "SemiboldItalic", "Bold", "BoldItalic"):
         write_part(folder / f"LibertinusSerif-{style}.otf", points, target / f"{style}.woff2")
 
 

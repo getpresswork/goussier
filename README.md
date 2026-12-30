@@ -2,15 +2,13 @@
 
 [Website and download](https://getpresswork.github.io/goussier/)
 
-Goussier is a serif font family for books. It is a changed version of Libertinus Serif 7.051, and it corrects faults that show on a printed page. Some of its letters follow an engraving of 1769. It has six styles: regular, semibold, and bold, each with an italic.
+Goussier is a serif font family for books. It is a changed version of Libertinus Serif 7.051, and it corrects faults that show on a printed page. It has six styles: regular, semibold, and bold, each with an italic.
 
 Goussier is not complete yet. Its version number is below 1.0 until [Presswork](https://github.com/getpresswork/presswork) includes it.
 
 ![The same four passages in Libertinus Serif and in Goussier, with marks at the faults of Libertinus Serif](before-after.png)
 
-Louis-Jacques Goussier drew more than 900 plates for the *Encyclopédie* of Denis Diderot. Some of them show how to set and print a page. On the first of these, he drew three lines of type. The R, the K, and the flat tops of the stems in this font come from there.
-
-![The type on the plate, and the same words in Libertinus Serif and in Goussier](letters.png)
+Louis-Jacques Goussier drew more than 900 plates for the *Encyclopédie* of Denis Diderot. Some of them show how to set and print a page.
 
 ## Use the font
 
@@ -36,10 +34,8 @@ This repository contains no changed copy of the Libertinus sources. Each change 
 | 6 | The Greek letters with accents have the correct weight and width in the bold italic. |
 | 7 | The accents of 15 capital letters have the correct height in the bold styles. |
 | 8 | The family has its own name. |
-| 9 | R and K have a curved leg that ends in a small toe, as on the plate of Goussier. |
-| 10 | The upright letters with a stem, such as l, h, and n, have flat tops, as on the same plate. The italics stay as they are. |
 
-The letters of the regular style have the same widths as in Libertinus Serif. A test book of 521 pages has the same line breaks in both fonts.
+The letters of the regular style have the same shapes and the same widths as in Libertinus Serif.
 
 ## Build the fonts
 

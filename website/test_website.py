@@ -114,7 +114,7 @@ class Website(unittest.TestCase):
                 self.assertEqual(text - characters(FONTS / f"Goussier-{style}.otf"), set())
 
     def test_the_comparison_has_each_letter_in_libertinus(self):
-        self.assertEqual(set(self.page.libertinus), {"Regular", "Italic", "SemiboldItalic", "Bold", "BoldItalic"})
+        self.assertEqual(set(self.page.libertinus), {"Italic", "SemiboldItalic", "Bold", "BoldItalic"})
         for style, text in self.page.libertinus.items():
             with self.subTest(style=style):
                 self.assertEqual(text - characters(WEBSITE / "fonts" / f"Libertinus-{style}.woff2"), set())
