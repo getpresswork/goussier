@@ -1,8 +1,8 @@
 """Build the website of Goussier from this folder and the fonts.
 
-    python3 webwebsite/build.py FOLDER                  build the website into a folder
-    python3 webwebsite/build.py --libertinus FOLDER     take the letters for the comparison from the fonts
-                                                  of Libertinus 7.051 in a folder
+    python3 website/build.py FOLDER                  build the website into a folder
+    python3 website/build.py --libertinus FOLDER     take the letters for the comparison from the fonts
+                                                       of Libertinus 7.051 in a folder
 """
 
 import io

@@ -26,20 +26,20 @@ The other families of the project keep their names and do not change.
  create mode 100644 tests/test_names.py
 
 diff --git a/FONTLOG.txt b/FONTLOG.txt
-index aa7bff0..fa78222 100644
+index 60da8a4..a592fa4 100644
 --- a/FONTLOG.txt
 +++ b/FONTLOG.txt
-@@ -65,6 +65,8 @@ Changes after version 7.051
-   style. They had the thin outlines of the Italic.
- - Serif Bold and Bold Italic: put the accents of 15 capital letters at the
-   height that they have on the other capital letters.
+@@ -77,6 +77,8 @@ Changes after version 7.051
+   example the Ukrainian and Serbian letters, the letters for Pinyin with a
+   caron, and the International Phonetic Alphabet. Serif Semibold Italic: add
+   22 signs in the same way.
 +- Serif: the family with these changes has the name Goussier. So a document
 +  that asks for Libertinus Serif does not get the changed font.
  
  27 September 2024 (Caleb Maclennan) <Libertinus> Version 7.051
  - Re-typeset multilingual sample pages
 diff --git a/sources/LibertinusSerif-Bold.sfd b/sources/LibertinusSerif-Bold.sfd
-index 1b40cfd..59c1a16 100644
+index 5259cd7..c701e75 100644
 --- a/sources/LibertinusSerif-Bold.sfd
 +++ b/sources/LibertinusSerif-Bold.sfd
 @@ -1,7 +1,7 @@
@@ -72,7 +72,7 @@ index 1b40cfd..59c1a16 100644
  Encoding: UnicodeFull
  UnicodeInterp: none
 diff --git a/sources/LibertinusSerif-BoldItalic.sfd b/sources/LibertinusSerif-BoldItalic.sfd
-index d5d8b18..926ec8e 100644
+index 048ef79..3cbd82f 100644
 --- a/sources/LibertinusSerif-BoldItalic.sfd
 +++ b/sources/LibertinusSerif-BoldItalic.sfd
 @@ -1,7 +1,7 @@
@@ -105,7 +105,7 @@ index d5d8b18..926ec8e 100644
  UnicodeInterp: none
  NameList: AGL For New Fonts
 diff --git a/sources/LibertinusSerif-Italic.sfd b/sources/LibertinusSerif-Italic.sfd
-index 21d9548..7926ed6 100644
+index 253f3e2..a6da7a9 100644
 --- a/sources/LibertinusSerif-Italic.sfd
 +++ b/sources/LibertinusSerif-Italic.sfd
 @@ -1,7 +1,7 @@
@@ -138,7 +138,7 @@ index 21d9548..7926ed6 100644
  UnicodeInterp: none
  NameList: AGL For New Fonts
 diff --git a/sources/LibertinusSerif-Regular.sfd b/sources/LibertinusSerif-Regular.sfd
-index fef0185..28205c1 100644
+index 306daa3..7929078 100644
 --- a/sources/LibertinusSerif-Regular.sfd
 +++ b/sources/LibertinusSerif-Regular.sfd
 @@ -1,7 +1,7 @@
@@ -171,7 +171,7 @@ index fef0185..28205c1 100644
  Encoding: Custom
  UnicodeInterp: none
 diff --git a/sources/LibertinusSerif-Semibold.sfd b/sources/LibertinusSerif-Semibold.sfd
-index 590258c..e207128 100644
+index 41f471f..13bce4c 100644
 --- a/sources/LibertinusSerif-Semibold.sfd
 +++ b/sources/LibertinusSerif-Semibold.sfd
 @@ -1,7 +1,7 @@
@@ -204,7 +204,7 @@ index 590258c..e207128 100644
  Encoding: UnicodeFull
  UnicodeInterp: none
 diff --git a/sources/LibertinusSerif-SemiboldItalic.sfd b/sources/LibertinusSerif-SemiboldItalic.sfd
-index c8b6624..828fbdd 100644
+index 780a4ef..720a4c7 100644
 --- a/sources/LibertinusSerif-SemiboldItalic.sfd
 +++ b/sources/LibertinusSerif-SemiboldItalic.sfd
 @@ -1,7 +1,7 @@
@@ -237,10 +237,10 @@ index c8b6624..828fbdd 100644
  UnicodeInterp: none
  NameList: AGL For New Fonts
 diff --git a/tests/fonts.py b/tests/fonts.py
-index e0f232f..ff66f85 100644
+index 83a0fbf..5920a88 100644
 --- a/tests/fonts.py
 +++ b/tests/fonts.py
-@@ -51,11 +51,14 @@ class Style:
+@@ -75,11 +75,14 @@ class Style:
      """One style of the family, for example "BoldItalic"."""
  
      def __init__(self, name):

@@ -33,9 +33,13 @@ This repository contains no changed copy of the Libertinus sources. Each change 
 | 5 | The Greek capitals with accents have the correct width in the semibold italic. |
 | 6 | The Greek letters with accents have the correct weight and width in the bold italic. |
 | 7 | The accents of 15 capital letters have the correct height in the bold styles. |
-| 8 | The family has its own name. |
+| 8 | The bold italic has the correct weight in 243 signs, for example arrows, Roman numerals, and mathematical signs. |
+| 9 | The single angle quotation marks have the size and the weight of the double ones. |
+| 10 | The accents above a letter do not touch each other or the letter, for example in Vietnamese and in Pinyin. |
+| 11 | The bold italic has 419 more characters, for example Ukrainian and Serbian letters. The semibold italic has 22 more. |
+| 12 | The family has its own name. |
 
-The letters of the regular style have the same shapes and the same widths as in Libertinus Serif.
+The letters of the regular style have the same widths as in Libertinus Serif. Their shapes are the same too, apart from the accents of "Ẳ" and "Ẵ".
 
 ## Build the fonts
 
